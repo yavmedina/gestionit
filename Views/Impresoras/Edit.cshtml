@@ -1,0 +1,125 @@
+@model BWTSistemaGestion.Models.Entities.Impresora
+
+@{
+    ViewData["Title"] = "Editar Impresora";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Editar: <span class="text-primary">@Model.Nombre</span></h2>
+    <a asp-action="Index" class="btn btn-secondary">
+        <i class="bi bi-arrow-left"></i> Volver
+    </a>
+</div>
+
+<form asp-action="Edit" style="max-width: 760px;">
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+    <input type="hidden" asp-for="Id" />
+    <input type="hidden" asp-for="FechaCreacion" />
+
+    <div class="card mb-3">
+        <div class="card-header fw-bold">Identificación</div>
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label asp-for="Nombre" class="form-label">Nombre *</label>
+                    <input asp-for="Nombre" class="form-control" />
+                    <span asp-validation-for="Nombre" class="text-danger"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="Marca" class="form-label">Marca</label>
+                    <input asp-for="Marca" class="form-control" />
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="Modelo" class="form-label">Modelo</label>
+                    <input asp-for="Modelo" class="form-control" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mb-3">
+        <div class="card-header fw-bold">Ubicación</div>
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="EmpresaId" class="form-label">Empresa *</label>
+                    <select asp-for="EmpresaId" asp-items="ViewBag.Empresas" class="form-select" id="selectEmpresa">
+                        <option value="">-- Seleccionar --</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="UbicacionId" class="form-label">Ubicación *</label>
+                    <select asp-for="UbicacionId" asp-items="ViewBag.Ubicaciones" class="form-select" id="selectUbicacion">
+                        <option value="">-- Seleccionar --</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mb-3">
+        <div class="card-header fw-bold">Red</div>
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="Ip" class="form-label">Dirección IP</label>
+                    <input asp-for="Ip" class="form-control" />
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Mac" class="form-label">MAC</label>
+                    <input asp-for="Mac" class="form-control" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mb-3">
+        <div class="card-header fw-bold">Adicional</div>
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-md-12">
+                    <label asp-for="TonerCompatible" class="form-label">Tóner Compatible</label>
+                    <input asp-for="TonerCompatible" class="form-control" />
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="UsuarioWeb" class="form-label">Usuario Web</label>
+                    <input asp-for="UsuarioWeb" class="form-control" />
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="PasswordWeb" class="form-label">Contraseña Web</label>
+                    <input asp-for="PasswordWeb" class="form-control" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">
+            <i class="bi bi-floppy"></i> Guardar Cambios
+        </button>
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </div>
+</form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        document.getElementById('selectEmpresa').addEventListener('change', function () {
+            const empresaId = this.value;
+            const sel = document.getElementById('selectUbicacion');
+            const ubActual = @Model.UbicacionId;
+            if (!empresaId) { sel.innerHTML = '<option value="">-- Seleccionar --</option>'; return; }
+            fetch(`/Equipos/GetUbicacionesPorEmpresa?empresaId=${empresaId}`)
+                .then(r => r.json())
+                .then(data => {
+                    sel.innerHTML = '<option value="">-- Seleccionar --</option>';
+                    data.forEach(u => {
+                        const o = document.createElement('option');
+                        o.value = u.id; o.textContent = u.nombre;
+                        if (u.id === ubActual) o.selected = true;
+                        sel.appendChild(o);
+                    });
+                });
+        });
+    </script>
+}

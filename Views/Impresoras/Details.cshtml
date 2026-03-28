@@ -1,0 +1,100 @@
+@model BWTSistemaGestion.Models.Entities.Impresora
+
+@{
+    ViewData["Title"] = "Detalle de Impresora";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>@Model.Nombre</h2>
+    <div class="d-flex gap-2">
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+            <i class="bi bi-pencil"></i> Editar
+        </a>
+        <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">
+            <i class="bi bi-trash"></i> Eliminar
+        </a>
+        <a asp-action="Index" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Volver
+        </a>
+    </div>
+</div>
+
+<div class="card" style="max-width: 600px;">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-4">Nombre</dt>
+            <dd class="col-sm-8">@Model.Nombre</dd>
+
+            <dt class="col-sm-4">Marca</dt>
+            <dd class="col-sm-8">@(Model.Marca ?? "-")</dd>
+
+            <dt class="col-sm-4">Modelo</dt>
+            <dd class="col-sm-8">@(Model.Modelo ?? "-")</dd>
+
+            <dt class="col-sm-4">Empresa</dt>
+            <dd class="col-sm-8">@Model.Empresa?.Nombre</dd>
+
+            <dt class="col-sm-4">Ubicación</dt>
+            <dd class="col-sm-8">@Model.Ubicacion?.Nombre</dd>
+
+            <dt class="col-sm-4">IP</dt>
+            <dd class="col-sm-8">
+                @if (!string.IsNullOrEmpty(Model.Ip))
+                { <code>@Model.Ip</code> }
+                else { <span class="text-muted">-</span> }
+            </dd>
+
+            <dt class="col-sm-4">MAC</dt>
+            <dd class="col-sm-8">
+                @if (!string.IsNullOrEmpty(Model.Mac))
+                { <code>@Model.Mac</code> }
+                else { <span class="text-muted">-</span> }
+            </dd>
+
+            <dt class="col-sm-4">Tóner Compatible</dt>
+            <dd class="col-sm-8">@(Model.TonerCompatible ?? "-")</dd>
+
+            <dt class="col-sm-4">Usuario Web</dt>
+            <dd class="col-sm-8">@(Model.UsuarioWeb ?? "-")</dd>
+
+            <dt class="col-sm-4">Contraseña Web</dt>
+            <dd class="col-sm-8">
+                @if (!string.IsNullOrEmpty(Model.PasswordWeb))
+                {
+                    <span id="pw-mask">••••••••</span>
+                    <button type="button" class="btn btn-sm btn-link p-0 ms-2" onclick="togglePw()">
+                        <i class="bi bi-eye" id="pw-icon"></i>
+                    </button>
+                    <span id="pw-text" class="d-none"><code>@Model.PasswordWeb</code></span>
+                }
+                else { <span class="text-muted">-</span> }
+            </dd>
+        </dl>
+    </div>
+</div>
+
+<div class="text-muted mt-3">
+    <small>
+        Creado: @Model.FechaCreacion.ToString("dd/MM/yyyy HH:mm") |
+        Modificado: @Model.FechaModificacion.ToString("dd/MM/yyyy HH:mm")
+    </small>
+</div>
+
+@section Scripts {
+    <script>
+        function togglePw() {
+            const mask = document.getElementById('pw-mask');
+            const text = document.getElementById('pw-text');
+            const icon = document.getElementById('pw-icon');
+            if (mask.classList.contains('d-none')) {
+                mask.classList.remove('d-none');
+                text.classList.add('d-none');
+                icon.className = 'bi bi-eye';
+            } else {
+                mask.classList.add('d-none');
+                text.classList.remove('d-none');
+                icon.className = 'bi bi-eye-slash';
+            }
+        }
+    </script>
+}

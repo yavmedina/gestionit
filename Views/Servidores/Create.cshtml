@@ -1,0 +1,122 @@
+@model BWTSistemaGestion.Models.Entities.Servidor
+
+@{
+    ViewData["Title"] = "Nuevo Servidor";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Nuevo Servidor</h2>
+    <a asp-action="Index" class="btn btn-secondary">
+        <i class="bi bi-arrow-left"></i> Volver
+    </a>
+</div>
+
+<form asp-action="Create" style="max-width: 760px;">
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+    <div class="card mb-3">
+        <div class="card-header fw-bold">Identificación</div>
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label asp-for="Nombre" class="form-label">Nombre *</label>
+                    <input asp-for="Nombre" class="form-control" placeholder="Ej: SRV-AD-BWT" />
+                    <span asp-validation-for="Nombre" class="text-danger"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="Ip" class="form-label">IP *</label>
+                    <input asp-for="Ip" class="form-control" placeholder="Ej: 10.0.0.1" />
+                    <span asp-validation-for="Ip" class="text-danger"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="Funcion" class="form-label">Función *</label>
+                    <input asp-for="Funcion" class="form-control" placeholder="Ej: AD, File Server, NAS, Robot" />
+                    <span asp-validation-for="Funcion" class="text-danger"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mb-3">
+        <div class="card-header fw-bold">Ubicación</div>
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="EmpresaId" class="form-label">Empresa *</label>
+                    <select asp-for="EmpresaId" asp-items="ViewBag.Empresas" class="form-select" id="selectEmpresa">
+                        <option value="">-- Seleccionar --</option>
+                    </select>
+                    <span asp-validation-for="EmpresaId" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="UbicacionId" class="form-label">Ubicación *</label>
+                    <select asp-for="UbicacionId" asp-items="ViewBag.Ubicaciones" class="form-select" id="selectUbicacion">
+                        <option value="">-- Seleccionar --</option>
+                    </select>
+                    <span asp-validation-for="UbicacionId" class="text-danger"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mb-3">
+        <div class="card-header fw-bold">Hardware y Software</div>
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="SistemaOperativo" class="form-label">Sistema Operativo</label>
+                    <input asp-for="SistemaOperativo" class="form-control" placeholder="Ej: Windows Server 2022" />
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Procesador" class="form-label">Procesador</label>
+                    <input asp-for="Procesador" class="form-control" placeholder="Ej: Intel Xeon E-2236" />
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="Ram" class="form-label">RAM</label>
+                    <input asp-for="Ram" class="form-control" placeholder="Ej: 32 GB" />
+                </div>
+                <div class="col-md-8">
+                    <label asp-for="Disco" class="form-label">Disco</label>
+                    <input asp-for="Disco" class="form-control" placeholder="Ej: 2x 1TB SSD RAID 1" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mb-3">
+        <div class="card-header fw-bold">Observaciones</div>
+        <div class="card-body">
+            <textarea asp-for="Observaciones" class="form-control" rows="3"
+                      placeholder="Roles adicionales, configuraciones especiales, etc."></textarea>
+        </div>
+    </div>
+
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">
+            <i class="bi bi-floppy"></i> Guardar
+        </button>
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </div>
+</form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        document.getElementById('selectEmpresa').addEventListener('change', function () {
+            const empresaId = this.value;
+            const sel = document.getElementById('selectUbicacion');
+            sel.innerHTML = '<option value="">-- Cargando... --</option>';
+            if (!empresaId) { sel.innerHTML = '<option value="">-- Seleccionar --</option>'; return; }
+            fetch(`/Equipos/GetUbicacionesPorEmpresa?empresaId=${empresaId}`)
+                .then(r => r.json())
+                .then(data => {
+                    sel.innerHTML = '<option value="">-- Seleccionar --</option>';
+                    data.forEach(u => {
+                        const o = document.createElement('option');
+                        o.value = u.id; o.textContent = u.nombre;
+                        sel.appendChild(o);
+                    });
+                });
+        });
+    </script>
+}

@@ -1,0 +1,45 @@
+@model BWTSistemaGestion.Models.Entities.Servidor
+
+@{
+    ViewData["Title"] = "Eliminar Servidor";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Eliminar Servidor</h2>
+    <a asp-action="Index" class="btn btn-secondary">
+        <i class="bi bi-arrow-left"></i> Volver
+    </a>
+</div>
+
+<div class="alert alert-danger">
+    <strong>¿Estás seguro que querés eliminar este servidor?</strong>
+    Esta acción no se puede deshacer.
+</div>
+
+<div class="card mb-3" style="max-width: 420px;">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-4">Nombre</dt>
+            <dd class="col-sm-8">@Model.Nombre</dd>
+
+            <dt class="col-sm-4">IP</dt>
+            <dd class="col-sm-8"><code>@Model.Ip</code></dd>
+
+            <dt class="col-sm-4">Función</dt>
+            <dd class="col-sm-8">@Model.Funcion</dd>
+
+            <dt class="col-sm-4">Ubicación</dt>
+            <dd class="col-sm-8">@Model.Ubicacion?.Nombre</dd>
+        </dl>
+    </div>
+</div>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Id" />
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-danger">
+            <i class="bi bi-trash"></i> Sí, eliminar
+        </button>
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </div>
+</form>

@@ -1,0 +1,150 @@
+@model BWTSistemaGestion.Models.Entities.Equipo
+
+@{
+    ViewData["Title"] = "Detalle del Equipo";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>@Model.Nombre</h2>
+    <div class="d-flex gap-2">
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+            <i class="bi bi-pencil"></i> Editar
+        </a>
+        <a asp-action="Index" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Volver
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card mb-3">
+            <div class="card-header fw-bold">Identificación</div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-5">Nombre</dt>
+                    <dd class="col-sm-7">@Model.Nombre</dd>
+
+                    <dt class="col-sm-5">Etiqueta Interna</dt>
+                    <dd class="col-sm-7">@(Model.EtiquetaInterna ?? "-")</dd>
+
+                    <dt class="col-sm-5">Fecha de Compra</dt>
+                    <dd class="col-sm-7">@(Model.FechaCompra?.ToString("dd/MM/yyyy") ?? "-")</dd>
+
+                    <dt class="col-sm-5">Proveedor</dt>
+                    <dd class="col-sm-7">@(Model.Proveedor?.Nombre ?? "-")</dd>
+                </dl>
+            </div>
+        </div>
+
+        <div class="card mb-3">
+            <div class="card-header fw-bold">Asignación</div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-5">Usuario Principal</dt>
+                    <dd class="col-sm-7">@Model.Usuario1</dd>
+
+                    <dt class="col-sm-5">Usuario Secundario</dt>
+                    <dd class="col-sm-7">@(Model.Usuario2 ?? "-")</dd>
+
+                    <dt class="col-sm-5">Empresa</dt>
+                    <dd class="col-sm-7">@Model.Empresa?.Nombre</dd>
+
+                    <dt class="col-sm-5">Ubicación</dt>
+                    <dd class="col-sm-7">@Model.Ubicacion?.Nombre</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card mb-3">
+            <div class="card-header fw-bold">Hardware</div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-5">Marca</dt>
+                    <dd class="col-sm-7">@(Model.Marca ?? "-")</dd>
+
+                    <dt class="col-sm-5">Modelo</dt>
+                    <dd class="col-sm-7">@(Model.Modelo ?? "-")</dd>
+
+                    <dt class="col-sm-5">N° de Serie</dt>
+                    <dd class="col-sm-7">@(Model.NumeroSerie ?? "-")</dd>
+
+                    <dt class="col-sm-5">Procesador</dt>
+                    <dd class="col-sm-7">@(Model.Procesador ?? "-")</dd>
+
+                    <dt class="col-sm-5">RAM</dt>
+                    <dd class="col-sm-7">@(Model.Ram ?? "-")</dd>
+
+                    <dt class="col-sm-5">Disco</dt>
+                    <dd class="col-sm-7">@(Model.Disco ?? "-")</dd>
+
+                    <dt class="col-sm-5">MAC Wi-Fi</dt>
+                    <dd class="col-sm-7">@(Model.MacWifi ?? "-")</dd>
+
+                    <dt class="col-sm-5">Backup Azure</dt>
+                    <dd class="col-sm-7">
+                        @if (Model.BackupAzure)
+                        {
+                            <span class="badge bg-success">Sí</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">No</span>
+                        }
+                    </dd>
+                </dl>
+            </div>
+        </div>
+
+        @if (!string.IsNullOrEmpty(Model.Observaciones))
+        {
+            <div class="card mb-3">
+                <div class="card-header fw-bold">Observaciones</div>
+                <div class="card-body">
+                    <p class="mb-0">@Model.Observaciones</p>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@if (Model.EquipoLicencias.Any())
+{
+    <div class="card mt-2">
+        <div class="card-header fw-bold">Licencias Asignadas</div>
+        <div class="card-body p-0">
+            <table class="table table-sm mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Software</th>
+                        <th>Versión</th>
+                        <th>Clave Serial</th>
+                        <th>Fecha Asignación</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var el in Model.EquipoLicencias.Where(el => el.Activo))
+                    {
+                        <tr>
+                            <td>@el.Licencia?.TipoSoftware?.Nombre</td>
+                            <td>@el.Licencia?.Version</td>
+                            <td><code>@el.Licencia?.ClaveSerial</code></td>
+                            <td>@el.FechaAsignacion.ToString("dd/MM/yyyy")</td>
+                            <td><span class="badge bg-success">Activa</span></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+
+<div class="text-muted mt-3">
+    <small>
+        Creado: @Model.FechaCreacion.ToString("dd/MM/yyyy HH:mm") |
+        Modificado: @Model.FechaModificacion.ToString("dd/MM/yyyy HH:mm")
+    </small>
+</div>

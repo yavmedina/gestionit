@@ -1,0 +1,78 @@
+@model IEnumerable<BWTSistemaGestion.Models.Entities.Servidor>
+
+@{
+    ViewData["Title"] = "Servidores";
+    var porUbicacion = Model.GroupBy(s => s.Ubicacion?.Nombre ?? "Sin ubicación").OrderBy(g => g.Key);
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Servidores</h2>
+    <a asp-action="Create" class="btn btn-primary">
+        <i class="bi bi-plus-lg"></i> Nuevo Servidor
+    </a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="text-center text-muted py-5">
+        <i class="bi bi-server" style="font-size: 2rem;"></i>
+        <p class="mt-2">No hay servidores registrados.</p>
+    </div>
+}
+
+@foreach (var grupo in porUbicacion)
+{
+    <div class="mb-4">
+        <h5 class="text-muted border-bottom pb-1 mb-2">
+            <i class="bi bi-geo-alt-fill me-1"></i>@grupo.Key
+            <span class="badge bg-secondary ms-2" style="font-size:0.7rem;">@grupo.Count()</span>
+        </h5>
+        <div class="table-responsive">
+            <table class="table table-sm table-hover align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Nombre</th>
+                        <th>IP</th>
+                        <th>Función</th>
+                        <th>SO</th>
+                        <th>Hardware</th>
+                        <th class="text-center">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var srv in grupo)
+                    {
+                        <tr>
+                            <td>
+                                <a asp-action="Details" asp-route-id="@srv.Id" class="fw-semibold text-decoration-none">
+                                    @srv.Nombre
+                                </a>
+                            </td>
+                            <td><code>@srv.Ip</code></td>
+                            <td>
+                                <span class="badge bg-dark">@srv.Funcion</span>
+                            </td>
+                            <td>@(srv.SistemaOperativo ?? "-")</td>
+                            <td>
+                                @if (!string.IsNullOrEmpty(srv.Ram) || !string.IsNullOrEmpty(srv.Disco))
+                                {
+                                    <small class="text-muted">
+                                        @if (!string.IsNullOrEmpty(srv.Ram)) { <span>@srv.Ram RAM</span> }
+                                        @if (!string.IsNullOrEmpty(srv.Ram) && !string.IsNullOrEmpty(srv.Disco)) { <span> · </span> }
+                                        @if (!string.IsNullOrEmpty(srv.Disco)) { <span>@srv.Disco</span> }
+                                    </small>
+                                }
+                                else { <span class="text-muted">-</span> }
+                            </td>
+                            <td class="text-center">
+                                <a asp-action="Edit" asp-route-id="@srv.Id" class="btn btn-sm btn-outline-warning" title="Editar">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

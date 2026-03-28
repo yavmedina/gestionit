@@ -1,0 +1,84 @@
+@model BWTSistemaGestion.Models.Entities.Servidor
+
+@{
+    ViewData["Title"] = "Detalle del Servidor";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>@Model.Nombre</h2>
+    <div class="d-flex gap-2">
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+            <i class="bi bi-pencil"></i> Editar
+        </a>
+        <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">
+            <i class="bi bi-trash"></i> Eliminar
+        </a>
+        <a asp-action="Index" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Volver
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card mb-3">
+            <div class="card-header fw-bold">Identificación</div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-5">Nombre</dt>
+                    <dd class="col-sm-7">@Model.Nombre</dd>
+
+                    <dt class="col-sm-5">IP</dt>
+                    <dd class="col-sm-7"><code>@Model.Ip</code></dd>
+
+                    <dt class="col-sm-5">Función</dt>
+                    <dd class="col-sm-7"><span class="badge bg-dark">@Model.Funcion</span></dd>
+
+                    <dt class="col-sm-5">Empresa</dt>
+                    <dd class="col-sm-7">@Model.Empresa?.Nombre</dd>
+
+                    <dt class="col-sm-5">Ubicación</dt>
+                    <dd class="col-sm-7">@Model.Ubicacion?.Nombre</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card mb-3">
+            <div class="card-header fw-bold">Hardware y Software</div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-5">Sistema Operativo</dt>
+                    <dd class="col-sm-7">@(Model.SistemaOperativo ?? "-")</dd>
+
+                    <dt class="col-sm-5">Procesador</dt>
+                    <dd class="col-sm-7">@(Model.Procesador ?? "-")</dd>
+
+                    <dt class="col-sm-5">RAM</dt>
+                    <dd class="col-sm-7">@(Model.Ram ?? "-")</dd>
+
+                    <dt class="col-sm-5">Disco</dt>
+                    <dd class="col-sm-7">@(Model.Disco ?? "-")</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (!string.IsNullOrEmpty(Model.Observaciones))
+{
+    <div class="card mb-3" style="max-width: 760px;">
+        <div class="card-header fw-bold">Observaciones</div>
+        <div class="card-body">
+            <p class="mb-0">@Model.Observaciones</p>
+        </div>
+    </div>
+}
+
+<div class="text-muted mt-2">
+    <small>
+        Creado: @Model.FechaCreacion.ToString("dd/MM/yyyy HH:mm") |
+        Modificado: @Model.FechaModificacion.ToString("dd/MM/yyyy HH:mm")
+    </small>
+</div>

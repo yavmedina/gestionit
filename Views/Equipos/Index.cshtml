@@ -1,0 +1,85 @@
+@model IEnumerable<BWTSistemaGestion.Models.Entities.Equipo>
+
+@{
+    ViewData["Title"] = "Equipos";
+    var porUbicacion = Model.GroupBy(e => e.Ubicacion?.Nombre ?? "Sin ubicación").OrderBy(g => g.Key);
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Equipos</h2>
+    <a asp-action="Create" class="btn btn-primary">
+        <i class="bi bi-plus-lg"></i> Nuevo Equipo
+    </a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="text-center text-muted py-5">
+        <i class="bi bi-laptop" style="font-size: 2rem;"></i>
+        <p class="mt-2">No hay equipos registrados.</p>
+    </div>
+}
+
+@foreach (var grupo in porUbicacion)
+{
+    <div class="mb-4">
+        <h5 class="text-muted border-bottom pb-1 mb-2">
+            <i class="bi bi-geo-alt-fill me-1"></i>@grupo.Key
+            <span class="badge bg-secondary ms-2" style="font-size:0.7rem;">@grupo.Count()</span>
+        </h5>
+    <div class="table-responsive">
+    <table class="table table-sm table-hover align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>Nombre</th>
+                <th>Usuario(s)</th>
+                <th>Marca / Modelo</th>
+                <th class="text-center">Backup Azure</th>
+                <th class="text-center">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var equipo in grupo)
+            {
+                <tr>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@equipo.Id" class="fw-semibold text-decoration-none">
+                            @equipo.Nombre
+                        </a>
+                    </td>
+                    <td>
+                        @equipo.Usuario1
+                        @if (!string.IsNullOrEmpty(equipo.Usuario2))
+                        {
+                            <span class="text-muted mx-1">/</span>@equipo.Usuario2
+                        }
+                    </td>
+                    <td>
+                        @equipo.Marca
+                        @if (!string.IsNullOrEmpty(equipo.Modelo))
+                        {
+                            <span class="text-muted">@equipo.Modelo</span>
+                        }
+                    </td>
+                    <td class="text-center">
+                        @if (equipo.BackupAzure)
+                        {
+                            <span class="badge bg-success">Sí</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">No</span>
+                        }
+                    </td>
+                    <td class="text-center">
+                        <a asp-action="Edit" asp-route-id="@equipo.Id" class="btn btn-sm btn-outline-warning" title="Editar">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    </div>
+    </div>
+}
