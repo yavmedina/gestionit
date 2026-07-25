@@ -20,6 +20,5 @@ namespace GestionIT.Models.Entities
         public ICollection<Ubicacion> Ubicaciones { get; set; } = new List<Ubicacion>();
         public ICollection<Impresora> Impresoras { get; set; } = new List<Impresora>();
         public ICollection<Servidor> Servidores { get; set; } = new List<Servidor>();
-        public ICollection<Licencia> Licencias { get; set; } = new List<Licencia>();
     }
 }

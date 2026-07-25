@@ -91,6 +91,46 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSW1wcmVzb3Jhc1xJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
+[D:/BWT_PROYECTO/BWTSistemaGestion/GestionIT/Views/Licencias/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTGljZW5jaWFzXENyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/BWT_PROYECTO/BWTSistemaGestion/GestionIT/Views/Licencias/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTGljZW5jaWFzXERlbGV0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/BWT_PROYECTO/BWTSistemaGestion/GestionIT/Views/Licencias/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTGljZW5jaWFzXERldGFpbHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/BWT_PROYECTO/BWTSistemaGestion/GestionIT/Views/Licencias/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTGljZW5jaWFzXEVkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/BWT_PROYECTO/BWTSistemaGestion/GestionIT/Views/Licencias/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTGljZW5jaWFzXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/BWT_PROYECTO/BWTSistemaGestion/GestionIT/Views/Licencias/_TablaLicencias.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTGljZW5jaWFzXF9UYWJsYUxpY2VuY2lhcy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/BWT_PROYECTO/BWTSistemaGestion/GestionIT/Views/Proveedores/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvdmVlZG9yZXNcQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/BWT_PROYECTO/BWTSistemaGestion/GestionIT/Views/Proveedores/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvdmVlZG9yZXNcRGVsZXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/BWT_PROYECTO/BWTSistemaGestion/GestionIT/Views/Proveedores/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvdmVlZG9yZXNcRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/BWT_PROYECTO/BWTSistemaGestion/GestionIT/Views/Proveedores/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvdmVlZG9yZXNcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
 [D:/BWT_PROYECTO/BWTSistemaGestion/GestionIT/Views/Sectores/Create.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2VjdG9yZXNcQ3JlYXRlLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
@@ -129,6 +169,22 @@ build_metadata.AdditionalFiles.CssScope =
 
 [D:/BWT_PROYECTO/BWTSistemaGestion/GestionIT/Views/Shared/_ValidationScriptsPartial.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/BWT_PROYECTO/BWTSistemaGestion/GestionIT/Views/TiposSoftware/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGlwb3NTb2Z0d2FyZVxDcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/BWT_PROYECTO/BWTSistemaGestion/GestionIT/Views/TiposSoftware/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGlwb3NTb2Z0d2FyZVxEZWxldGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/BWT_PROYECTO/BWTSistemaGestion/GestionIT/Views/TiposSoftware/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGlwb3NTb2Z0d2FyZVxFZGl0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/BWT_PROYECTO/BWTSistemaGestion/GestionIT/Views/TiposSoftware/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGlwb3NTb2Z0d2FyZVxJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
 [D:/BWT_PROYECTO/BWTSistemaGestion/GestionIT/Views/Ubicaciones/Create.cshtml]

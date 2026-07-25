@@ -1,0 +1,92 @@
+@model IEnumerable<GestionIT.Models.Entities.Licencia>
+@using GestionIT.Models.Enums
+
+<div class="table-responsive">
+    <table class="table table-sm table-hover align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>Software</th>
+                <th>Versión</th>
+                <th>Clave Serial</th>
+                <th>Tipo</th>
+                <th>Uso</th>
+                <th>Vencimiento</th>
+                <th>Equipo / Info</th>
+                <th class="text-center">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var l in Model)
+            {
+                var venceProximo = l.FechaVencimiento.HasValue && l.FechaVencimiento.Value <= DateTime.Today.AddDays(30);
+                var enUso = l.EquipoLicencias.Count(el => el.Activo);
+                <tr class="@(venceProximo ? "table-warning" : "")">
+                    <td>
+                        <a asp-action="Details" asp-route-id="@l.Id" class="fw-semibold text-decoration-none">
+                            @l.TipoSoftware?.Nombre
+                        </a>
+                    </td>
+                    <td>@(l.Version ?? "-")</td>
+                    <td><code>@l.ClaveSerial</code></td>
+                    <td>
+                        @if (l.TipoLicencia == TipoLicencia.Suscripcion)
+                        {
+                            <span class="badge bg-info text-dark">Suscripción</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">Perpetua</span>
+                        }
+                    </td>
+                    <td>
+                        @if (l.CantidadTotal.HasValue)
+                        {
+                            var pct = l.CantidadTotal > 0 ? (enUso * 100 / l.CantidadTotal) : 0;
+                            <span class="badge @(enUso >= l.CantidadTotal ? "bg-danger" : "bg-success")">
+                                @enUso / @l.CantidadTotal
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="text-muted">-</span>
+                        }
+                    </td>
+                    <td>
+                        @if (l.FechaVencimiento.HasValue)
+                        {
+                            <span class="@(venceProximo ? "text-danger fw-bold" : "")">
+                                @l.FechaVencimiento.Value.ToString("dd/MM/yyyy")
+                                @if (venceProximo)
+                                {
+                                    <i class="bi bi-exclamation-triangle-fill ms-1"></i>
+                                }
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="text-muted">-</span>
+                        }
+                    </td>
+                    <td>
+                        @if (l.CantidadTotal.HasValue)
+                        {
+                            <small class="text-muted">Ver detalle para equipos</small>
+                        }
+                        else
+                        {
+                            @(l.Equipo?.Nombre ?? l.ReservadaPara ?? "-")
+                        }
+                    </td>
+                    <td class="text-center">
+                        <a asp-action="Details" asp-route-id="@l.Id" class="btn btn-sm btn-outline-info" title="Ver detalle">
+                            <i class="bi bi-eye"></i>
+                        </a>
+                        <a asp-action="Edit" asp-route-id="@l.Id" class="btn btn-sm btn-outline-warning" title="Editar">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

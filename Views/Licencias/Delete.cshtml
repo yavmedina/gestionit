@@ -1,0 +1,44 @@
+@model GestionIT.Models.Entities.Licencia
+
+@{
+    ViewData["Title"] = "Eliminar Licencia";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Eliminar Licencia</h2>
+    <a asp-action="Index" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Volver</a>
+</div>
+
+<div class="alert alert-danger">
+    <strong>¿Estás seguro que querés eliminar esta licencia?</strong>
+    Esta acción no se puede deshacer.
+</div>
+
+<div class="card mb-3" style="max-width: 450px;">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-5">Software</dt>
+            <dd class="col-sm-7">@Model.TipoSoftware?.Nombre</dd>
+
+            <dt class="col-sm-5">Clave Serial</dt>
+            <dd class="col-sm-7"><code>@Model.ClaveSerial</code></dd>
+
+            <dt class="col-sm-5">Estado</dt>
+            <dd class="col-sm-7">@Model.Estado</dd>
+
+            @if (Model.Equipo != null)
+            {
+                <dt class="col-sm-5">Equipo</dt>
+                <dd class="col-sm-7">@Model.Equipo.Nombre</dd>
+            }
+        </dl>
+    </div>
+</div>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Id" />
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-danger"><i class="bi bi-trash"></i> Sí, eliminar</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </div>
+</form>

@@ -1,0 +1,141 @@
+@model GestionIT.Models.Entities.Licencia
+@using GestionIT.Models.Enums
+
+@{
+    ViewData["Title"] = "Nueva Licencia";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Nueva Licencia</h2>
+    <a asp-action="Index" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Volver</a>
+</div>
+
+<form asp-action="Create">
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+    <div class="card mb-3">
+        <div class="card-header fw-bold">Identificación</div>
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label asp-for="TipoSoftwareId" class="form-label">Software *</label>
+                    <select asp-for="TipoSoftwareId" asp-items="ViewBag.TiposSoftware" class="form-select">
+                        <option value="">-- Seleccionar --</option>
+                    </select>
+                    <span asp-validation-for="TipoSoftwareId" class="text-danger"></span>
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="Version" class="form-label">Versión</label>
+                    <input asp-for="Version" class="form-control" placeholder="Ej: 2021, 365" />
+                </div>
+                <div class="col-md-5">
+                    <label asp-for="ClaveSerial" class="form-label">Clave Serial *</label>
+                    <input asp-for="ClaveSerial" class="form-control" />
+                    <span asp-validation-for="ClaveSerial" class="text-danger"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mb-3">
+        <div class="card-header fw-bold">Compra</div>
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label asp-for="PedidoNumero" class="form-label">N° de Pedido</label>
+                    <input asp-for="PedidoNumero" class="form-control" placeholder="Ej: PO-2024-001" />
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="FechaCompra" class="form-label">Fecha de Compra *</label>
+                    <input asp-for="FechaCompra" class="form-control" type="date" />
+                    <span asp-validation-for="FechaCompra" class="text-danger"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="ProveedorId" class="form-label">Proveedor</label>
+                    <select asp-for="ProveedorId" asp-items="ViewBag.Proveedores" class="form-select">
+                        <option value="">-- Sin proveedor --</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mb-3">
+        <div class="card-header fw-bold">Tipo y Vencimiento</div>
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label asp-for="TipoLicencia" class="form-label">Tipo *</label>
+                    <select asp-for="TipoLicencia" asp-items="ViewBag.TiposLicencia" class="form-select" id="tipoLicencia">
+                    </select>
+                </div>
+                <div class="col-md-4" id="divFechaVencimiento" style="display:none;">
+                    <label asp-for="FechaVencimiento" class="form-label">Fecha de Vencimiento</label>
+                    <input asp-for="FechaVencimiento" class="form-control" type="date" />
+                </div>
+                <div class="col-md-4" id="divCantidad" style="display:none;">
+                    <label asp-for="CantidadTotal" class="form-label">Cantidad de Licencias *</label>
+                    <input asp-for="CantidadTotal" class="form-control" type="number" min="2" placeholder="Ej: 70" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mb-3">
+        <div class="card-header fw-bold">Estado y Asignación</div>
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label asp-for="Estado" class="form-label">Estado *</label>
+                    <select asp-for="Estado" asp-items="ViewBag.Estados" class="form-select" id="estadoLicencia">
+                    </select>
+                </div>
+                <div class="col-md-4" id="divEquipo" style="display:none;">
+                    <label asp-for="EquipoId" class="form-label">Equipo Asignado</label>
+                    <select asp-for="EquipoId" asp-items="ViewBag.Equipos" class="form-select">
+                        <option value="">-- Sin asignar --</option>
+                    </select>
+                </div>
+                <div class="col-md-4" id="divReservada" style="display:none;">
+                    <label asp-for="ReservadaPara" class="form-label">Reservada Para</label>
+                    <input asp-for="ReservadaPara" class="form-control" placeholder="Ej: Proyecto Entre Ríos" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary"><i class="bi bi-floppy"></i> Guardar</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </div>
+</form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        function actualizarCampos() {
+            const tipo = document.getElementById('tipoLicencia').value;
+            const estado = document.getElementById('estadoLicencia').value;
+
+            const esVolumen = tipo === 'SuscripcionVolumen';
+            const tieneVencimiento = tipo === 'Suscripcion' || tipo === 'SuscripcionVolumen';
+
+            document.getElementById('divFechaVencimiento').style.display =
+                tieneVencimiento ? 'block' : 'none';
+
+            document.getElementById('divCantidad').style.display =
+                esVolumen ? 'block' : 'none';
+
+            // Equipo individual: Perpetua o Suscripción individual, estado Asignada
+            document.getElementById('divEquipo').style.display =
+                !esVolumen && estado === 'Asignada' ? 'block' : 'none';
+
+            document.getElementById('divReservada').style.display =
+                estado === 'Reservada' ? 'block' : 'none';
+        }
+
+        document.getElementById('tipoLicencia').addEventListener('change', actualizarCampos);
+        document.getElementById('estadoLicencia').addEventListener('change', actualizarCampos);
+        actualizarCampos();
+    </script>
+}

@@ -1,0 +1,49 @@
+@model GestionIT.Models.Entities.Proveedor
+
+@{
+    ViewData["Title"] = "Eliminar Proveedor";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Eliminar Proveedor</h2>
+    <a asp-action="Index" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Volver</a>
+</div>
+
+@if (Model.Equipos.Any() || Model.Licencias.Any())
+{
+    <div class="alert alert-warning">
+        <strong>No se puede eliminar este proveedor</strong> porque tiene registros asociados:
+        <ul class="mb-0 mt-1">
+            @if (Model.Equipos.Any()) { <li>@Model.Equipos.Count equipo(s)</li> }
+            @if (Model.Licencias.Any()) { <li>@Model.Licencias.Count licencia(s)</li> }
+        </ul>
+        <div class="mt-2">Podés desactivarlo desde Editar para que no aparezca en los formularios.</div>
+    </div>
+    <a asp-action="Index" class="btn btn-secondary">Volver al listado</a>
+}
+else
+{
+    <div class="alert alert-danger">
+        <strong>¿Estás seguro que querés eliminar este proveedor?</strong>
+    </div>
+    <div class="card mb-3" style="max-width: 400px;">
+        <div class="card-body">
+            <dl class="row mb-0">
+                <dt class="col-sm-4">Nombre</dt>
+                <dd class="col-sm-8">@Model.Nombre</dd>
+                @if (!string.IsNullOrEmpty(Model.Contacto))
+                {
+                    <dt class="col-sm-4">Contacto</dt>
+                    <dd class="col-sm-8">@Model.Contacto</dd>
+                }
+            </dl>
+        </div>
+    </div>
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-danger"><i class="bi bi-trash"></i> Sí, eliminar</button>
+            <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+        </div>
+    </form>
+}

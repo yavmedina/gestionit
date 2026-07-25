@@ -1,8 +1,6 @@
-﻿namespace GestionIT.Models.Enums
+﻿public enum TipoLicencia
 {
-    public enum TipoLicencia
-    {
-        Perpetua,
-        Temporal
-    }
+    Perpetua,
+    Suscripcion,
+    SuscripcionVolumen
 }

@@ -1,4 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 using GestionIT.Models.Enums;
 
 namespace GestionIT.Models.Entities
@@ -14,12 +14,7 @@ namespace GestionIT.Models.Entities
         public int? ProveedorId { get; set; }
         public Proveedor? Proveedor { get; set; }
 
-        public int EmpresaId { get; set; }
-        public Empresa Empresa { get; set; } = null!;
-
         public DateTime FechaCompra { get; set; }
-
-        public DateTime? FechaAsignacion { get; set; }
 
         public int TipoSoftwareId { get; set; }
         public TipoSoftware TipoSoftware { get; set; } = null!;
@@ -42,6 +37,9 @@ namespace GestionIT.Models.Entities
 
         public int? EquipoId { get; set; }
         public Equipo? Equipo { get; set; }
+
+        // Para licencias de volumen (ej: antivirus con 70 licencias compartidas)
+        public int? CantidadTotal { get; set; }
 
         public DateTime FechaCreacion { get; set; } = DateTime.Now;
         public DateTime FechaModificacion { get; set; } = DateTime.Now;

@@ -1,0 +1,311 @@
+@model GestionIT.Models.Entities.Licencia
+@using GestionIT.Models.Enums
+
+@{
+    ViewData["Title"] = "Detalle de Licencia";
+    var venceProximo = Model.FechaVencimiento.HasValue && Model.FechaVencimiento.Value <= DateTime.Today.AddDays(30);
+    var enUso = Model.EquipoLicencias.Count(el => el.Activo);
+    var esVolumen = Model.CantidadTotal.HasValue;
+    var todosEquipos = ViewBag.TodosEquipos as List<GestionIT.Models.Entities.Equipo> ?? new();
+    var asignadosIds = ViewBag.EquiposAsignadosIds as HashSet<int> ?? new();
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>
+        @Model.TipoSoftware?.Nombre
+        @if (!string.IsNullOrEmpty(Model.Version))
+        {
+            <span class="text-muted fs-5 ms-2">@Model.Version</span>
+        }
+    </h2>
+    <div class="d-flex gap-2">
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+            <i class="bi bi-pencil"></i> Editar
+        </a>
+        <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">
+            <i class="bi bi-trash"></i> Eliminar
+        </a>
+        <a asp-action="Index" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Volver
+        </a>
+    </div>
+</div>
+
+@if (venceProximo)
+{
+    <div class="alert alert-warning">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+        Esta licencia vence el <strong>@Model.FechaVencimiento!.Value.ToString("dd/MM/yyyy")</strong>.
+    </div>
+}
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card mb-3">
+            <div class="card-header fw-bold">Datos</div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-5">Software</dt>
+                    <dd class="col-sm-7">@Model.TipoSoftware?.Nombre</dd>
+
+                    <dt class="col-sm-5">Versión</dt>
+                    <dd class="col-sm-7">@(Model.Version ?? "-")</dd>
+
+                    <dt class="col-sm-5">Clave Serial</dt>
+                    <dd class="col-sm-7"><code>@Model.ClaveSerial</code></dd>
+
+                    <dt class="col-sm-5">Tipo</dt>
+                    <dd class="col-sm-7">
+                        @if (Model.TipoLicencia == TipoLicencia.Suscripcion)
+                        {
+                            <span class="badge bg-info text-dark">Suscripción</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">Perpetua</span>
+                        }
+                    </dd>
+
+                    @if (Model.FechaVencimiento.HasValue)
+                    {
+                        <dt class="col-sm-5">Vencimiento</dt>
+                        <dd class="col-sm-7">
+                            <span class="@(venceProximo ? "text-danger fw-bold" : "")">
+                                @Model.FechaVencimiento.Value.ToString("dd/MM/yyyy")
+                            </span>
+                        </dd>
+                    }
+
+                    <dt class="col-sm-5">N° de Pedido</dt>
+                    <dd class="col-sm-7">@(Model.PedidoNumero ?? "-")</dd>
+
+                    <dt class="col-sm-5">Fecha de Compra</dt>
+                    <dd class="col-sm-7">@Model.FechaCompra.ToString("dd/MM/yyyy")</dd>
+
+                    <dt class="col-sm-5">Proveedor</dt>
+                    <dd class="col-sm-7">@(Model.Proveedor?.Nombre ?? "-")</dd>
+
+                    <dt class="col-sm-5">Estado</dt>
+                    <dd class="col-sm-7">
+                        @if (Model.Estado == EstadoLicencia.Libre)
+                        {
+                            <span class="badge bg-success">Libre</span>
+                        }
+                        else if (Model.Estado == EstadoLicencia.Asignada)
+                        {
+                            <span class="badge bg-primary">Asignada</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning text-dark">Reservada</span>
+                        }
+                    </dd>
+
+                    @if (!string.IsNullOrEmpty(Model.ReservadaPara))
+                    {
+                        <dt class="col-sm-5">Reservada Para</dt>
+                        <dd class="col-sm-7">@Model.ReservadaPara</dd>
+                    }
+                </dl>
+            </div>
+        </div>
+    </div>
+
+    @if (esVolumen)
+    {
+        <div class="col-md-6">
+            <div class="card mb-3">
+                <div class="card-header fw-bold">Uso de Licencias</div>
+                <div class="card-body">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <div class="text-center">
+                            <div class="fs-2 fw-bold @(enUso >= Model.CantidadTotal ? "text-danger" : "text-success")">
+                                @enUso
+                            </div>
+                            <small class="text-muted">En uso</small>
+                        </div>
+                        <div class="text-center">
+                            <div class="fs-2 fw-bold text-muted">/</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="fs-2 fw-bold">@Model.CantidadTotal</div>
+                            <small class="text-muted">Total</small>
+                        </div>
+                        <div class="text-center ms-3">
+                            <div class="fs-2 fw-bold text-primary">@(Model.CantidadTotal - enUso)</div>
+                            <small class="text-muted">Disponibles</small>
+                        </div>
+                    </div>
+                    <div class="progress" style="height: 10px;">
+                        @{
+                            var pct = Model.CantidadTotal > 0 ? (enUso * 100 / Model.CantidadTotal) : 0;
+                        }
+                        <div class="progress-bar @(pct >= 100 ? "bg-danger" : pct >= 80 ? "bg-warning" : "bg-success")"
+                             style="width: @pct%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    else if (Model.Equipo != null)
+    {
+        <div class="col-md-6">
+            <div class="card mb-3">
+                <div class="card-header fw-bold">Equipo Asignado</div>
+                <div class="card-body">
+                    <dl class="row mb-0">
+                        <dt class="col-sm-5">Equipo</dt>
+                        <dd class="col-sm-7">
+                            <a asp-controller="Equipos" asp-action="Details" asp-route-id="@Model.Equipo.Id"
+                               class="text-decoration-none fw-semibold">@Model.Equipo.Nombre</a>
+                        </dd>
+                        <dt class="col-sm-5">Usuario</dt>
+                        <dd class="col-sm-7">@(Model.Equipo.Usuario?.NombreCompleto ?? "-")</dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@* Tabla de equipos asignados (solo para licencias de volumen) *@
+@if (esVolumen)
+{
+    <div class="card mt-2">
+        <div class="card-header fw-bold d-flex justify-content-between align-items-center">
+            <span><i class="bi bi-laptop me-2"></i>Equipos con esta licencia</span>
+            <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#modalAsignacion">
+                <i class="bi bi-pencil-square"></i> Gestionar asignaciones
+            </button>
+        </div>
+        <div class="card-body p-0">
+            @if (!Model.EquipoLicencias.Any(el => el.Activo))
+            {
+                <p class="text-muted text-center py-3 mb-0">No hay equipos asignados todavía.</p>
+            }
+            else
+            {
+                <table class="table table-sm table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Equipo</th>
+                            <th>Usuario</th>
+                            <th>Ubicación</th>
+                            <th>Fecha Asignación</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var el in Model.EquipoLicencias.Where(el => el.Activo).OrderBy(el => el.Equipo.Nombre))
+                        {
+                            <tr>
+                                <td>
+                                    <a asp-controller="Equipos" asp-action="Details" asp-route-id="@el.Equipo.Id"
+                                       class="text-decoration-none fw-semibold">@el.Equipo.Nombre</a>
+                                </td>
+                                <td>@(el.Equipo.Usuario?.NombreCompleto ?? "-")</td>
+                                <td>@(el.Equipo.Ubicacion?.Nombre ?? "-")</td>
+                                <td>@el.FechaAsignacion.ToString("dd/MM/yyyy")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </div>
+    </div>
+
+    @* Modal de asignación *@
+    <div class="modal fade" id="modalAsignacion" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Gestionar asignaciones — @Model.TipoSoftware?.Nombre</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <form asp-action="GuardarAsignaciones" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="licenciaId" value="@Model.Id" />
+                    <div class="modal-body">
+                        <div class="alert alert-info py-2 mb-3">
+                            <small>
+                                Máximo <strong>@Model.CantidadTotal</strong> equipos.
+                                Actualmente seleccionados: <strong id="contadorSeleccionados">@enUso</strong>
+                            </small>
+                        </div>
+                        <input type="text" class="form-control mb-3" id="buscarEquipo"
+                               placeholder="Buscar equipo o usuario..." />
+                        <div style="max-height: 400px; overflow-y: auto;">
+                            <table class="table table-sm table-hover mb-0" id="tablaEquipos">
+                                <thead class="table-dark sticky-top">
+                                    <tr>
+                                        <th style="width:40px;"></th>
+                                        <th>Equipo</th>
+                                        <th>Usuario</th>
+                                        <th>Ubicación</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var eq in todosEquipos)
+                                    {
+                                        var asignado = asignadosIds.Contains(eq.Id);
+                                        <tr class="fila-equipo">
+                                            <td>
+                                                <input type="checkbox"
+                                                       name="equiposSeleccionados"
+                                                       value="@eq.Id"
+                                                       class="form-check-input chk-equipo"
+                                                @(asignado ? "checked" : "") />
+                                            </td>
+                                            <td>@eq.Nombre</td>
+                                            <td>@(eq.Usuario?.NombreCompleto ?? "-")</td>
+                                            <td>@(eq.Ubicacion?.Nombre ?? "-")</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-floppy"></i> Guardar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    <script>
+        const maxLicencias = @(Model.CantidadTotal ?? 0);
+        const contador = document.getElementById('contadorSeleccionados');
+        const checkboxes = document.querySelectorAll('.chk-equipo');
+
+        function actualizarContador() {
+            const seleccionados = document.querySelectorAll('.chk-equipo:checked').length;
+            contador.textContent = seleccionados;
+
+            // Bloquear checkboxes no seleccionados si llegamos al máximo
+            checkboxes.forEach(chk => {
+                if (!chk.checked) {
+                    chk.disabled = seleccionados >= maxLicencias;
+                }
+            });
+
+            // Color del contador
+            contador.className = seleccionados >= maxLicencias ? 'text-danger fw-bold' : 'fw-bold';
+        }
+
+        checkboxes.forEach(chk => chk.addEventListener('change', actualizarContador));
+        actualizarContador();
+
+        // Búsqueda en tiempo real
+        document.getElementById('buscarEquipo').addEventListener('input', function() {
+            const filtro = this.value.toLowerCase();
+            document.querySelectorAll('.fila-equipo').forEach(fila => {
+                fila.style.display = fila.textContent.toLowerCase().includes(filtro) ? '' : 'none';
+            });
+        });
+    </script>
+}

@@ -1,0 +1,67 @@
+@model IEnumerable<GestionIT.Models.Entities.Licencia>
+@using GestionIT.Models.Enums
+
+@{
+    ViewData["Title"] = "Licencias";
+    var libres = Model.Where(l => l.Estado == EstadoLicencia.Libre);
+    var reservadas = Model.Where(l => l.Estado == EstadoLicencia.Reservada);
+    var asignadas = Model.Where(l => l.Estado == EstadoLicencia.Asignada);
+    var hoy = DateTime.Today;
+    var proximasAVencer = Model.Where(l => l.FechaVencimiento.HasValue && l.FechaVencimiento.Value <= hoy.AddDays(30) && l.Estado != EstadoLicencia.Libre);
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Licencias</h2>
+    <a asp-action="Create" class="btn btn-primary">
+        <i class="bi bi-plus-lg"></i> Nueva Licencia
+    </a>
+</div>
+
+@if (proximasAVencer.Any())
+{
+    <div class="alert alert-warning">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+        <strong>@proximasAVencer.Count() licencia(s) próxima(s) a vencer en los próximos 30 días.</strong>
+    </div>
+}
+
+@* Licencias Libres *@
+@if (libres.Any())
+{
+    <div class="mb-4">
+        <h5 class="border-bottom pb-1 mb-2">
+            <span class="badge bg-success me-2">Libres</span>@libres.Count()
+        </h5>
+        @await Html.PartialAsync("_TablaLicencias", libres)
+    </div>
+}
+
+@* Licencias Reservadas *@
+@if (reservadas.Any())
+{
+    <div class="mb-4">
+        <h5 class="border-bottom pb-1 mb-2">
+            <span class="badge bg-warning text-dark me-2">Reservadas</span>@reservadas.Count()
+        </h5>
+        @await Html.PartialAsync("_TablaLicencias", reservadas)
+    </div>
+}
+
+@* Licencias Asignadas *@
+@if (asignadas.Any())
+{
+    <div class="mb-4">
+        <h5 class="border-bottom pb-1 mb-2">
+            <span class="badge bg-primary me-2">Asignadas</span>@asignadas.Count()
+        </h5>
+        @await Html.PartialAsync("_TablaLicencias", asignadas)
+    </div>
+}
+
+@if (!Model.Any())
+{
+    <div class="text-center text-muted py-5">
+        <i class="bi bi-key" style="font-size: 2rem;"></i>
+        <p class="mt-2">No hay licencias registradas.</p>
+    </div>
+}

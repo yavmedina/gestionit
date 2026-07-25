@@ -170,11 +170,6 @@ namespace GestionIT.Data
                       .HasForeignKey(l => l.EquipoId)
                       .OnDelete(DeleteBehavior.SetNull);
 
-                entity.HasOne(l => l.Empresa)
-                      .WithMany(e => e.Licencias)
-                      .HasForeignKey(l => l.EmpresaId)
-                      .OnDelete(DeleteBehavior.Restrict);
-
                 entity.HasOne(l => l.TipoSoftware)
                       .WithMany(t => t.Licencias)
                       .HasForeignKey(l => l.TipoSoftwareId)
@@ -203,11 +198,6 @@ namespace GestionIT.Data
                       .WithMany(l => l.EquipoLicencias)
                       .HasForeignKey(el => el.LicenciaId)
                       .OnDelete(DeleteBehavior.Cascade);
-
-                entity.HasIndex(el => new { el.LicenciaId, el.Activo })
-                      .HasFilter("[Activo] = 1")
-                      .IsUnique()
-                      .HasDatabaseName("UQ_EquipoLicencia_LicenciaActiva");
             });
 
             // ── Impresora ─────────────────────────────────────────────
