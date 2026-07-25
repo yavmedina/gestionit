@@ -1,4 +1,4 @@
-@model BWTSistemaGestion.Models.Entities.Equipo
+@model GestionIT.Models.Entities.Equipo
 
 @{
     ViewData["Title"] = "Eliminar Equipo";
@@ -23,10 +23,7 @@
             <dd class="col-sm-7">@Model.Nombre</dd>
 
             <dt class="col-sm-5">Usuario</dt>
-            <dd class="col-sm-7">@Model.Usuario1</dd>
-
-            <dt class="col-sm-5">Empresa</dt>
-            <dd class="col-sm-7">@Model.Empresa?.Nombre</dd>
+            <dd class="col-sm-7">@(Model.Usuario?.NombreCompleto ?? "-")</dd>
 
             <dt class="col-sm-5">Ubicación</dt>
             <dd class="col-sm-7">@Model.Ubicacion?.Nombre</dd>

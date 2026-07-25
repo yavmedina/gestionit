@@ -1,4 +1,4 @@
-﻿namespace BWTSistemaGestion.Models.Enums
+﻿namespace GestionIT.Models.Enums
 {
     public enum TipoLicencia
     {

@@ -145,3 +145,4 @@ D:\BWT_PROYECTO\BWTSistemaGestion\BWTSistemaGestion\bin\Debug\net8.0\runtimes\wi
 D:\BWT_PROYECTO\BWTSistemaGestion\BWTSistemaGestion\bin\Debug\net8.0\runtimes\win\lib\net6.0\System.Windows.Extensions.dll
 D:\BWT_PROYECTO\BWTSistemaGestion\BWTSistemaGestion\obj\Debug\net8.0\BWTSistemaGestion.csproj.AssemblyReference.cache
 D:\BWT_PROYECTO\BWTSistemaGestion\BWTSistemaGestion\obj\Debug\net8.0\BWTSiste.9BC09DF6.Up2Date
+D:\BWT_PROYECTO\BWTSistemaGestion\BWTSistemaGestion\obj\Debug\net8.0\BWTSistemaGestion.sourcelink.json

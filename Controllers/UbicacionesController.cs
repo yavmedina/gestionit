@@ -1,10 +1,9 @@
-using BWTSistemaGestion.Data;
-using BWTSistemaGestion.Models.Entities;
+using GestionIT.Data;
+using GestionIT.Models.Entities;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 
-namespace BWTSistemaGestion.Controllers
+namespace GestionIT.Controllers
 {
     public class UbicacionesController : BaseController
     {
@@ -16,9 +15,8 @@ namespace BWTSistemaGestion.Controllers
         public async Task<IActionResult> Index()
         {
             var ubicaciones = await _context.Ubicaciones
-                .Include(u => u.Empresa)
-                .OrderBy(u => u.Empresa.Nombre)
-                .ThenBy(u => u.Activo ? 0 : 1)  // activas primero
+                .Where(u => u.EmpresaId == EmpresaActualId)
+                .OrderBy(u => u.Activo ? 0 : 1)
                 .ThenBy(u => u.Nombre)
                 .ToListAsync();
 
@@ -28,16 +26,13 @@ namespace BWTSistemaGestion.Controllers
         // GET: Ubicaciones/Create
         public IActionResult Create()
         {
-            ViewBag.Empresas = new SelectList(
-                _context.Empresas.Where(e => e.Activo).OrderBy(e => e.Nombre),
-                "Id", "Nombre", EmpresaActualId);
             return View();
         }
 
         // POST: Ubicaciones/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Nombre,EmpresaId,Activo")] Ubicacion ubicacion)
+        public async Task<IActionResult> Create([Bind("Nombre,Activo")] Ubicacion ubicacion)
         {
             ModelState.Remove("Empresa");
             ModelState.Remove("Equipos");
@@ -46,15 +41,13 @@ namespace BWTSistemaGestion.Controllers
 
             if (ModelState.IsValid)
             {
+                ubicacion.EmpresaId = EmpresaActualId;
                 _context.Add(ubicacion);
                 await _context.SaveChangesAsync();
                 TempData["Exito"] = $"Ubicación \"{ubicacion.Nombre}\" creada correctamente.";
                 return RedirectToAction(nameof(Index));
             }
 
-            ViewBag.Empresas = new SelectList(
-                _context.Empresas.Where(e => e.Activo).OrderBy(e => e.Nombre),
-                "Id", "Nombre", ubicacion.EmpresaId);
             return View(ubicacion);
         }
 
@@ -66,9 +59,6 @@ namespace BWTSistemaGestion.Controllers
             var ubicacion = await _context.Ubicaciones.FindAsync(id);
             if (ubicacion == null) return NotFound();
 
-            ViewBag.Empresas = new SelectList(
-                _context.Empresas.Where(e => e.Activo).OrderBy(e => e.Nombre),
-                "Id", "Nombre", ubicacion.EmpresaId);
             return View(ubicacion);
         }
 
@@ -100,13 +90,10 @@ namespace BWTSistemaGestion.Controllers
                 return RedirectToAction(nameof(Index));
             }
 
-            ViewBag.Empresas = new SelectList(
-                _context.Empresas.Where(e => e.Activo).OrderBy(e => e.Nombre),
-                "Id", "Nombre", ubicacion.EmpresaId);
             return View(ubicacion);
         }
 
-        // POST: Ubicaciones/ToggleActivo/5  (dar de alta/baja sin eliminar)
+        // POST: Ubicaciones/ToggleActivo/5
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> ToggleActivo(int id)
@@ -128,7 +115,6 @@ namespace BWTSistemaGestion.Controllers
             if (id == null) return NotFound();
 
             var ubicacion = await _context.Ubicaciones
-                .Include(u => u.Empresa)
                 .Include(u => u.Equipos)
                 .Include(u => u.Impresoras)
                 .Include(u => u.Servidores)
@@ -152,7 +138,6 @@ namespace BWTSistemaGestion.Controllers
 
             if (ubicacion == null) return NotFound();
 
-            // No eliminar si tiene equipos/impresoras/servidores asignados
             if (ubicacion.Equipos.Any() || ubicacion.Impresoras.Any() || ubicacion.Servidores.Any())
             {
                 TempData["Error"] = $"No se puede eliminar \"{ubicacion.Nombre}\" porque tiene equipos o dispositivos asignados. Dala de baja en su lugar.";

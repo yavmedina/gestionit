@@ -1,8 +1,8 @@
 using System.Diagnostics;
-using BWTSistemaGestion.Models;
+using GestionIT.Models;
 using Microsoft.AspNetCore.Mvc;
 
-namespace BWTSistemaGestion.Controllers
+namespace GestionIT.Controllers
 {
     public class HomeController : Controller
     {

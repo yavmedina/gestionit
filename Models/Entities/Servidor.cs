@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace BWTSistemaGestion.Models.Entities
+namespace GestionIT.Models.Entities
 {
     public class Servidor
     {

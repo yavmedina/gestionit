@@ -1,0 +1,47 @@
+@model GestionIT.Models.Entities.Usuario
+
+@{
+    ViewData["Title"] = "Eliminar Usuario";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Eliminar Usuario</h2>
+    <a asp-action="Index" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Volver</a>
+</div>
+
+@if (Model.Equipos.Any())
+{
+    <div class="alert alert-warning">
+        <strong>No se puede eliminar este usuario</strong> porque tiene @Model.Equipos.Count equipo(s) asignado(s).
+        <div class="mt-1">Reasigná los equipos antes de eliminar, o registrá la fecha de baja desde Editar.</div>
+    </div>
+    <a asp-action="Index" class="btn btn-secondary">Volver al listado</a>
+}
+else
+{
+    <div class="alert alert-danger">
+        <strong>¿Estás seguro que querés eliminar este usuario?</strong>
+        Esta acción no se puede deshacer.
+    </div>
+
+    <div class="card mb-3" style="max-width: 400px;">
+        <div class="card-body">
+            <dl class="row mb-0">
+                <dt class="col-sm-5">Nombre</dt>
+                <dd class="col-sm-7">@Model.NombreCompleto</dd>
+                <dt class="col-sm-5">Sector</dt>
+                <dd class="col-sm-7">@Model.Sector?.Nombre</dd>
+                <dt class="col-sm-5">Alta</dt>
+                <dd class="col-sm-7">@Model.FechaAlta.ToString("dd/MM/yyyy")</dd>
+            </dl>
+        </div>
+    </div>
+
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-danger"><i class="bi bi-trash"></i> Sí, eliminar</button>
+            <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+        </div>
+    </form>
+}

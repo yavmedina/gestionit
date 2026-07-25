@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace BWTSistemaGestion.Models.Entities
+namespace GestionIT.Models.Entities
 {
     public class Empresa
     {
@@ -18,7 +18,6 @@ namespace BWTSistemaGestion.Models.Entities
 
         // Relaciones
         public ICollection<Ubicacion> Ubicaciones { get; set; } = new List<Ubicacion>();
-        public ICollection<Equipo> Equipos { get; set; } = new List<Equipo>();
         public ICollection<Impresora> Impresoras { get; set; } = new List<Impresora>();
         public ICollection<Servidor> Servidores { get; set; } = new List<Servidor>();
         public ICollection<Licencia> Licencias { get; set; } = new List<Licencia>();

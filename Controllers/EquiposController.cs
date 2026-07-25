@@ -1,10 +1,10 @@
-using BWTSistemaGestion.Data;
-using BWTSistemaGestion.Models.Entities;
+using GestionIT.Data;
+using GestionIT.Models.Entities;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 
-namespace BWTSistemaGestion.Controllers
+namespace GestionIT.Controllers
 {
     public class EquiposController : BaseController
     {
@@ -16,11 +16,12 @@ namespace BWTSistemaGestion.Controllers
         public async Task<IActionResult> Index()
         {
             var equipos = await _context.Equipos
-                .Where(e => e.EmpresaId == EmpresaActualId)
-                .Include(e => e.Empresa)
+                .Include(e => e.Usuario)
+                .Include(e => e.Usuario2)
                 .Include(e => e.Ubicacion)
                 .Include(e => e.Proveedor)
-                .OrderBy(e => e.Nombre)
+                .OrderBy(e => e.Ubicacion.Nombre)
+                .ThenBy(e => e.Nombre)
                 .ToListAsync();
 
             return View(equipos);
@@ -32,16 +33,19 @@ namespace BWTSistemaGestion.Controllers
             if (id == null) return NotFound();
 
             var equipo = await _context.Equipos
-                .Include(e => e.Empresa)
+                .Include(e => e.Usuario)
+                    .ThenInclude(u => u!.Sector)
+                .Include(e => e.Usuario2)
+                    .ThenInclude(u => u!.Sector)
                 .Include(e => e.Ubicacion)
                 .Include(e => e.Proveedor)
                 .Include(e => e.EquipoLicencias)
                     .ThenInclude(el => el.Licencia)
                         .ThenInclude(l => l.TipoSoftware)
+                .Include(e => e.Historial)
                 .FirstOrDefaultAsync(e => e.Id == id);
 
             if (equipo == null) return NotFound();
-
             return View(equipo);
         }
 
@@ -55,15 +59,17 @@ namespace BWTSistemaGestion.Controllers
         // POST: Equipos/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Nombre,EtiquetaInterna,Usuario1,Usuario2,UbicacionId,EmpresaId,Marca,Modelo,NumeroSerie,MacWifi,Procesador,Ram,Disco,BackupAzure,ProveedorId,FechaCompra,Observaciones")] Equipo equipo)
+        public async Task<IActionResult> Create([Bind("Nombre,EtiquetaInterna,UsuarioId,Usuario2Id,UbicacionId,Marca,Modelo,NumeroSerie,MacWifi,Procesador,Ram,Disco,BackupAzure,ProveedorId,FechaCompra,Observaciones")] Equipo equipo)
         {
-            // Limpiar propiedades de navegación que no vienen del form
-            ModelState.Remove("ProveedorId");
-            ModelState.Remove("Proveedor");
+            ModelState.Remove("Usuario");
+            ModelState.Remove("Usuario2");
             ModelState.Remove("Ubicacion");
-            ModelState.Remove("Empresa");
+            ModelState.Remove("Proveedor");
             ModelState.Remove("EquipoLicencias");
+            ModelState.Remove("Historial");
             if (equipo.ProveedorId == 0) equipo.ProveedorId = null;
+            if (equipo.UsuarioId == 0) equipo.UsuarioId = null;
+            if (equipo.Usuario2Id == 0) equipo.Usuario2Id = null;
 
             if (ModelState.IsValid)
             {
@@ -75,7 +81,7 @@ namespace BWTSistemaGestion.Controllers
                 return RedirectToAction(nameof(Index));
             }
 
-            CargarDropdowns(equipo.EmpresaId, equipo.UbicacionId, equipo.ProveedorId);
+            CargarDropdowns(equipo.UsuarioId, equipo.Usuario2Id, equipo.UbicacionId, equipo.ProveedorId);
             return View(equipo);
         }
 
@@ -87,23 +93,26 @@ namespace BWTSistemaGestion.Controllers
             var equipo = await _context.Equipos.FindAsync(id);
             if (equipo == null) return NotFound();
 
-            CargarDropdowns(equipo.EmpresaId, equipo.UbicacionId, equipo.ProveedorId);
+            CargarDropdowns(equipo.UsuarioId, equipo.Usuario2Id, equipo.UbicacionId, equipo.ProveedorId);
             return View(equipo);
         }
 
         // POST: Equipos/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,Nombre,EtiquetaInterna,Usuario1,Usuario2,UbicacionId,EmpresaId,Marca,Modelo,NumeroSerie,MacWifi,Procesador,Ram,Disco,BackupAzure,ProveedorId,FechaCompra,Observaciones,FechaCreacion")] Equipo equipo)
+        public async Task<IActionResult> Edit(int id, [Bind("Id,Nombre,EtiquetaInterna,UsuarioId,Usuario2Id,UbicacionId,Marca,Modelo,NumeroSerie,MacWifi,Procesador,Ram,Disco,BackupAzure,ProveedorId,FechaCompra,Observaciones,FechaCreacion")] Equipo equipo)
         {
             if (id != equipo.Id) return NotFound();
 
-            ModelState.Remove("ProveedorId");
-            ModelState.Remove("Proveedor");
+            ModelState.Remove("Usuario");
+            ModelState.Remove("Usuario2");
             ModelState.Remove("Ubicacion");
-            ModelState.Remove("Empresa");
+            ModelState.Remove("Proveedor");
             ModelState.Remove("EquipoLicencias");
+            ModelState.Remove("Historial");
             if (equipo.ProveedorId == 0) equipo.ProveedorId = null;
+            if (equipo.UsuarioId == 0) equipo.UsuarioId = null;
+            if (equipo.Usuario2Id == 0) equipo.Usuario2Id = null;
 
             if (ModelState.IsValid)
             {
@@ -122,7 +131,7 @@ namespace BWTSistemaGestion.Controllers
                 return RedirectToAction(nameof(Index));
             }
 
-            CargarDropdowns(equipo.EmpresaId, equipo.UbicacionId, equipo.ProveedorId);
+            CargarDropdowns(equipo.UsuarioId, equipo.Usuario2Id, equipo.UbicacionId, equipo.ProveedorId);
             return View(equipo);
         }
 
@@ -132,12 +141,12 @@ namespace BWTSistemaGestion.Controllers
             if (id == null) return NotFound();
 
             var equipo = await _context.Equipos
-                .Include(e => e.Empresa)
+                .Include(e => e.Usuario)
+                .Include(e => e.Usuario2)
                 .Include(e => e.Ubicacion)
                 .FirstOrDefaultAsync(e => e.Id == id);
 
             if (equipo == null) return NotFound();
-
             return View(equipo);
         }
 
@@ -156,6 +165,40 @@ namespace BWTSistemaGestion.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        // POST: Equipos/AgregarHistorial
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> AgregarHistorial(int equipoId, DateTime fecha, string descripcion)
+        {
+            if (!string.IsNullOrWhiteSpace(descripcion))
+            {
+                var entrada = new HistorialEquipo
+                {
+                    EquipoId = equipoId,
+                    Fecha = fecha,
+                    Descripcion = descripcion.Trim()
+                };
+                _context.HistorialEquipo.Add(entrada);
+                await _context.SaveChangesAsync();
+                TempData["Exito"] = "Entrada agregada al historial.";
+            }
+            return RedirectToAction(nameof(Details), new { id = equipoId });
+        }
+
+        // POST: Equipos/EliminarHistorial
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> EliminarHistorial(int historialId, int equipoId)
+        {
+            var entrada = await _context.HistorialEquipo.FindAsync(historialId);
+            if (entrada != null)
+            {
+                _context.HistorialEquipo.Remove(entrada);
+                await _context.SaveChangesAsync();
+            }
+            return RedirectToAction(nameof(Details), new { id = equipoId });
+        }
+
         // GET: Equipos/GetUbicacionesPorEmpresa (AJAX)
         public async Task<IActionResult> GetUbicacionesPorEmpresa(int empresaId)
         {
@@ -168,23 +211,24 @@ namespace BWTSistemaGestion.Controllers
             return Json(ubicaciones);
         }
 
-        // ── Helpers ───────────────────────────────────────────────────────────
-
         private bool EquipoExists(int id) =>
             _context.Equipos.Any(e => e.Id == id);
 
-        private void CargarDropdowns(int? empresaId = null, int? ubicacionId = null, int? proveedorId = null)
+        private void CargarDropdowns(int? usuarioId = null, int? usuario2Id = null, int? ubicacionId = null, int? proveedorId = null)
         {
-            ViewBag.Empresas = new SelectList(
-                _context.Empresas.Where(e => e.Activo).OrderBy(e => e.Nombre),
-                "Id", "Nombre", empresaId);
+            var usuarios = _context.Usuarios
+                .Where(u => u.FechaBaja == null)
+                .OrderBy(u => u.NombreCompleto)
+                .ToList();
 
-            // Si hay empresa seleccionada, filtra ubicaciones; si no, carga todas activas
-            var ubicaciones = empresaId.HasValue
-                ? _context.Ubicaciones.Where(u => u.EmpresaId == empresaId && u.Activo).OrderBy(u => u.Nombre)
-                : _context.Ubicaciones.Where(u => u.Activo).OrderBy(u => u.Nombre);
+            ViewBag.Usuarios = new SelectList(usuarios, "Id", "NombreCompleto", usuarioId);
+            ViewBag.Usuarios2 = new SelectList(usuarios, "Id", "NombreCompleto", usuario2Id);
 
-            ViewBag.Ubicaciones = new SelectList(ubicaciones, "Id", "Nombre", ubicacionId);
+            ViewBag.Ubicaciones = new SelectList(
+                _context.Ubicaciones
+                    .Where(u => u.EmpresaId == EmpresaActualId && u.Activo)
+                    .OrderBy(u => u.Nombre),
+                "Id", "Nombre", ubicacionId);
 
             ViewBag.Proveedores = new SelectList(
                 _context.Proveedores.Where(p => p.Activo).OrderBy(p => p.Nombre),

@@ -1,10 +1,10 @@
-using BWTSistemaGestion.Data;
-using BWTSistemaGestion.Models.Entities;
+using GestionIT.Data;
+using GestionIT.Models.Entities;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 
-namespace BWTSistemaGestion.Controllers
+namespace GestionIT.Controllers
 {
     public class ImpresorasController : BaseController
     {

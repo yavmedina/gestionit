@@ -1,0 +1,55 @@
+@model GestionIT.Models.Entities.Celular
+
+@{
+    ViewData["Title"] = "Nuevo Celular";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Nuevo Celular</h2>
+    <a asp-action="Index" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Volver</a>
+</div>
+
+<form asp-action="Create" style="max-width: 560px;">
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+    <div class="card mb-3">
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="Numero" class="form-label">Número *</label>
+                    <input asp-for="Numero" class="form-control" placeholder="Ej: +54 9 11 1234-5678" />
+                    <span asp-validation-for="Numero" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Operadora" class="form-label">Operadora</label>
+                    <input asp-for="Operadora" class="form-control" placeholder="Ej: Claro, Personal, Movistar" />
+                </div>
+                <div class="col-md-8">
+                    <label asp-for="UsuarioId" class="form-label">Usuario Asignado</label>
+                    <select asp-for="UsuarioId" asp-items="ViewBag.Usuarios" class="form-select">
+                        <option value="">-- Sin asignar --</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="FechaAsignacion" class="form-label">Fecha Asignación</label>
+                    <input asp-for="FechaAsignacion" class="form-control" type="date" />
+                </div>
+                <div class="col-md-12">
+                    <div class="form-check">
+                        <input asp-for="Activo" class="form-check-input" type="checkbox" checked />
+                        <label asp-for="Activo" class="form-check-label">Activo</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary"><i class="bi bi-floppy"></i> Guardar</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </div>
+</form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

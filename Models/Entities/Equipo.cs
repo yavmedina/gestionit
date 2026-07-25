@@ -1,6 +1,6 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 
-namespace BWTSistemaGestion.Models.Entities
+namespace GestionIT.Models.Entities
 {
     public class Equipo
     {
@@ -14,18 +14,14 @@ namespace BWTSistemaGestion.Models.Entities
         [StringLength(50)]
         public string? EtiquetaInterna { get; set; }
 
-        [Required]
-        [StringLength(200)]
-        public string Usuario1 { get; set; } = string.Empty;
+        public int? UsuarioId { get; set; }
+        public Usuario? Usuario { get; set; }
 
-        [StringLength(200)]
-        public string? Usuario2 { get; set; }
+        public int? Usuario2Id { get; set; }
+        public Usuario? Usuario2 { get; set; }
 
         public int UbicacionId { get; set; }
         public Ubicacion Ubicacion { get; set; } = null!;
-
-        public int EmpresaId { get; set; }
-        public Empresa Empresa { get; set; } = null!;
 
         [StringLength(100)]
         public string? Marca { get; set; }
@@ -62,5 +58,6 @@ namespace BWTSistemaGestion.Models.Entities
 
         // Relaciones
         public ICollection<EquipoLicencia> EquipoLicencias { get; set; } = new List<EquipoLicencia>();
+        public ICollection<HistorialEquipo> Historial { get; set; } = new List<HistorialEquipo>();
     }
 }

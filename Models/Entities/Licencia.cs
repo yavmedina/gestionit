@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
-using BWTSistemaGestion.Models.Enums;
+using GestionIT.Models.Enums;
 
-namespace BWTSistemaGestion.Models.Entities
+namespace GestionIT.Models.Entities
 {
     public class Licencia
     {

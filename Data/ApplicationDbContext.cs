@@ -1,7 +1,7 @@
-using BWTSistemaGestion.Models.Entities;
+using GestionIT.Models.Entities;
 using Microsoft.EntityFrameworkCore;
 
-namespace BWTSistemaGestion.Data
+namespace GestionIT.Data
 {
     public class ApplicationDbContext : DbContext
     {
@@ -10,9 +10,11 @@ namespace BWTSistemaGestion.Data
         {
         }
 
-        // DbSets
         public DbSet<Empresa> Empresas { get; set; }
         public DbSet<Ubicacion> Ubicaciones { get; set; }
+        public DbSet<Sector> Sectores { get; set; }
+        public DbSet<Usuario> Usuarios { get; set; }
+        public DbSet<Celular> Celulares { get; set; }
         public DbSet<Proveedor> Proveedores { get; set; }
         public DbSet<TipoSoftware> TiposSoftware { get; set; }
         public DbSet<Equipo> Equipos { get; set; }
@@ -20,6 +22,7 @@ namespace BWTSistemaGestion.Data
         public DbSet<EquipoLicencia> EquipoLicencias { get; set; }
         public DbSet<Impresora> Impresoras { get; set; }
         public DbSet<Servidor> Servidores { get; set; }
+        public DbSet<HistorialEquipo> HistorialEquipo { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -47,6 +50,45 @@ namespace BWTSistemaGestion.Data
                       .WithMany(e => e.Ubicaciones)
                       .HasForeignKey(u => u.EmpresaId)
                       .OnDelete(DeleteBehavior.Restrict);
+            });
+
+            // ── Sector ────────────────────────────────────────────────
+            modelBuilder.Entity<Sector>(entity =>
+            {
+                entity.ToTable("Sectores");
+                entity.HasKey(s => s.Id);
+                entity.Property(s => s.Nombre).IsRequired().HasMaxLength(100);
+                entity.Property(s => s.Activo).HasDefaultValue(true);
+            });
+
+            // ── Usuario ───────────────────────────────────────────────
+            modelBuilder.Entity<Usuario>(entity =>
+            {
+                entity.ToTable("Usuarios");
+                entity.HasKey(u => u.Id);
+                entity.Property(u => u.NombreCompleto).IsRequired().HasMaxLength(200);
+                entity.Property(u => u.FechaAlta).HasDefaultValueSql("GETDATE()");
+                entity.Ignore(u => u.Activo);
+
+                entity.HasOne(u => u.Sector)
+                      .WithMany(s => s.Usuarios)
+                      .HasForeignKey(u => u.SectorId)
+                      .OnDelete(DeleteBehavior.Restrict);
+            });
+
+            // ── Celular ───────────────────────────────────────────────
+            modelBuilder.Entity<Celular>(entity =>
+            {
+                entity.ToTable("Celulares");
+                entity.HasKey(c => c.Id);
+                entity.Property(c => c.Numero).IsRequired().HasMaxLength(50);
+                entity.Property(c => c.Operadora).HasMaxLength(50);
+                entity.Property(c => c.Activo).HasDefaultValue(true);
+
+                entity.HasOne(c => c.Usuario)
+                      .WithMany()
+                      .HasForeignKey(c => c.UsuarioId)
+                      .OnDelete(DeleteBehavior.SetNull);
             });
 
             // ── Proveedor ─────────────────────────────────────────────
@@ -77,8 +119,6 @@ namespace BWTSistemaGestion.Data
                 entity.HasKey(eq => eq.Id);
                 entity.Property(eq => eq.Nombre).IsRequired().HasMaxLength(50);
                 entity.Property(eq => eq.EtiquetaInterna).HasMaxLength(50);
-                entity.Property(eq => eq.Usuario1).IsRequired().HasMaxLength(200);
-                entity.Property(eq => eq.Usuario2).HasMaxLength(200);
                 entity.Property(eq => eq.Marca).HasMaxLength(100);
                 entity.Property(eq => eq.Modelo).HasMaxLength(100);
                 entity.Property(eq => eq.NumeroSerie).HasMaxLength(100);
@@ -90,10 +130,15 @@ namespace BWTSistemaGestion.Data
                 entity.Property(eq => eq.FechaCreacion).HasDefaultValueSql("GETDATE()");
                 entity.Property(eq => eq.FechaModificacion).HasDefaultValueSql("GETDATE()");
 
-                entity.HasOne(eq => eq.Empresa)
-                      .WithMany(e => e.Equipos)
-                      .HasForeignKey(eq => eq.EmpresaId)
-                      .OnDelete(DeleteBehavior.Restrict);
+                entity.HasOne(eq => eq.Usuario)
+                      .WithMany(u => u.Equipos)
+                      .HasForeignKey(eq => eq.UsuarioId)
+                      .OnDelete(DeleteBehavior.SetNull);
+
+                entity.HasOne(eq => eq.Usuario2)
+                      .WithMany()
+                      .HasForeignKey(eq => eq.Usuario2Id)
+                      .OnDelete(DeleteBehavior.SetNull);
 
                 entity.HasOne(eq => eq.Ubicacion)
                       .WithMany(u => u.Equipos)
@@ -159,7 +204,6 @@ namespace BWTSistemaGestion.Data
                       .HasForeignKey(el => el.LicenciaId)
                       .OnDelete(DeleteBehavior.Cascade);
 
-                // Índice único: solo una asignación activa por licencia
                 entity.HasIndex(el => new { el.LicenciaId, el.Activo })
                       .HasFilter("[Activo] = 1")
                       .IsUnique()
@@ -217,6 +261,20 @@ namespace BWTSistemaGestion.Data
                       .WithMany(u => u.Servidores)
                       .HasForeignKey(s => s.UbicacionId)
                       .OnDelete(DeleteBehavior.Restrict);
+            });
+
+            // ── HistorialEquipo ───────────────────────────────────────
+            modelBuilder.Entity<HistorialEquipo>(entity =>
+            {
+                entity.ToTable("HistorialEquipo");
+                entity.HasKey(h => h.Id);
+                entity.Property(h => h.Fecha).HasDefaultValueSql("GETDATE()");
+                entity.Property(h => h.Descripcion).IsRequired();
+
+                entity.HasOne(h => h.Equipo)
+                      .WithMany(e => e.Historial)
+                      .HasForeignKey(h => h.EquipoId)
+                      .OnDelete(DeleteBehavior.Cascade);
             });
         }
     }

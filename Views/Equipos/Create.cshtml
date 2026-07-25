@@ -1,4 +1,4 @@
-@model BWTSistemaGestion.Models.Entities.Equipo
+@model GestionIT.Models.Entities.Equipo
 
 @{
     ViewData["Title"] = "Nuevo Equipo";
@@ -39,26 +39,22 @@
         <div class="card-header fw-bold">Asignación</div>
         <div class="card-body">
             <div class="row g-3">
-                <div class="col-md-6">
-                    <label asp-for="Usuario1" class="form-label">Usuario Principal *</label>
-                    <input asp-for="Usuario1" class="form-control" />
-                    <span asp-validation-for="Usuario1" class="text-danger"></span>
-                </div>
-                <div class="col-md-6">
-                    <label asp-for="Usuario2" class="form-label">Usuario Secundario</label>
-                    <input asp-for="Usuario2" class="form-control" />
+                <div class="col-md-4">
+                    <label asp-for="UsuarioId" class="form-label">Usuario</label>
+                    <select asp-for="UsuarioId" asp-items="ViewBag.Usuarios" class="form-select">
+                        <option value="">-- Sin asignar --</option>
+                    </select>
                 </div>
                 <div class="col-md-4">
-                    <label asp-for="EmpresaId" class="form-label">Empresa *</label>
-                    <select asp-for="EmpresaId" asp-items="ViewBag.Empresas" class="form-select" id="selectEmpresa">
-                        <option value="">-- Seleccionar --</option>
+                    <label asp-for="Usuario2Id" class="form-label">Usuario Contraturno <span class="text-muted">(opcional)</span></label>
+                    <select asp-for="Usuario2Id" asp-items="ViewBag.Usuarios2" class="form-select">
+                        <option value="">-- Sin contraturno --</option>
                     </select>
-                    <span asp-validation-for="EmpresaId" class="text-danger"></span>
                 </div>
                 <div class="col-md-4">
                     <label asp-for="UbicacionId" class="form-label">Ubicación *</label>
-                    <select asp-for="UbicacionId" asp-items="ViewBag.Ubicaciones" class="form-select" id="selectUbicacion">
-                        <option value="">-- Seleccionar empresa primero --</option>
+                    <select asp-for="UbicacionId" asp-items="ViewBag.Ubicaciones" class="form-select">
+                        <option value="">-- Seleccionar --</option>
                     </select>
                     <span asp-validation-for="UbicacionId" class="text-danger"></span>
                 </div>
@@ -127,38 +123,11 @@
     </div>
 
     <div class="d-flex gap-2">
-        <button type="submit" class="btn btn-primary">
-            <i class="bi bi-floppy"></i> Guardar
-        </button>
+        <button type="submit" class="btn btn-primary"><i class="bi bi-floppy"></i> Guardar</button>
         <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
     </div>
 </form>
 
 @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
-    <script>
-        document.getElementById('selectEmpresa').addEventListener('change', function () {
-            const empresaId = this.value;
-            const selectUbicacion = document.getElementById('selectUbicacion');
-
-            selectUbicacion.innerHTML = '<option value="">-- Cargando... --</option>';
-
-            if (!empresaId) {
-                selectUbicacion.innerHTML = '<option value="">-- Seleccionar empresa primero --</option>';
-                return;
-            }
-
-            fetch(`/Equipos/GetUbicacionesPorEmpresa?empresaId=${empresaId}`)
-                .then(r => r.json())
-                .then(data => {
-                    selectUbicacion.innerHTML = '<option value="">-- Seleccionar --</option>';
-                    data.forEach(u => {
-                        const opt = document.createElement('option');
-                        opt.value = u.id;
-                        opt.textContent = u.nombre;
-                        selectUbicacion.appendChild(opt);
-                    });
-                });
-        });
-    </script>
 }

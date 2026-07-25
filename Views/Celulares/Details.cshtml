@@ -1,0 +1,69 @@
+@model GestionIT.Models.Entities.Celular
+
+@{
+    ViewData["Title"] = "Detalle de Celular";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>@Model.Numero</h2>
+    <div class="d-flex gap-2">
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+            <i class="bi bi-pencil"></i> Editar
+        </a>
+        <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">
+            <i class="bi bi-trash"></i> Eliminar
+        </a>
+        <a asp-action="Index" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Volver
+        </a>
+    </div>
+</div>
+
+<div class="card" style="max-width: 500px;">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-5">Número</dt>
+            <dd class="col-sm-7">@Model.Numero</dd>
+
+            <dt class="col-sm-5">Operadora</dt>
+            <dd class="col-sm-7">@(Model.Operadora ?? "-")</dd>
+
+            <dt class="col-sm-5">Usuario</dt>
+            <dd class="col-sm-7">
+                @if (Model.Usuario != null)
+                {
+                    @Model.Usuario.NombreCompleto
+                }
+                else
+                {
+                    <span class="badge bg-warning text-dark">Sin asignar</span>
+                }
+            </dd>
+
+            <dt class="col-sm-5">Sector</dt>
+            <dd class="col-sm-7">@(Model.Usuario?.Sector?.Nombre ?? "-")</dd>
+
+            <dt class="col-sm-5">Fecha Asignación</dt>
+            <dd class="col-sm-7">@(Model.FechaAsignacion?.ToString("dd/MM/yyyy") ?? "-")</dd>
+
+            <dt class="col-sm-5">Fecha Baja</dt>
+            <dd class="col-sm-7">@(Model.FechaBaja?.ToString("dd/MM/yyyy") ?? "-")</dd>
+
+            <dt class="col-sm-5">Estado</dt>
+            <dd class="col-sm-7">
+                @if (!Model.Activo)
+                {
+                    <span class="badge bg-secondary">Baja</span>
+                }
+                else if (Model.Usuario == null)
+                {
+                    <span class="badge bg-warning text-dark">Libre</span>
+                }
+                else
+                {
+                    <span class="badge bg-success">Asignado</span>
+                }
+            </dd>
+        </dl>
+    </div>
+</div>

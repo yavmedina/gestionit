@@ -1,4 +1,4 @@
-namespace BWTSistemaGestion.Models
+namespace GestionIT.Models
 {
     public class ErrorViewModel
     {

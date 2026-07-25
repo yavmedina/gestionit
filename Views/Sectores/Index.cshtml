@@ -1,0 +1,58 @@
+@model IEnumerable<GestionIT.Models.Entities.Sector>
+
+@{
+    ViewData["Title"] = "Sectores";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Sectores</h2>
+    <a asp-action="Create" class="btn btn-primary">
+        <i class="bi bi-plus-lg"></i> Nuevo Sector
+    </a>
+</div>
+
+<table class="table table-sm table-hover align-middle" style="max-width: 500px;">
+    <thead class="table-dark">
+        <tr>
+            <th>Nombre</th>
+            <th class="text-center">Estado</th>
+            <th class="text-center">Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var sector in Model)
+        {
+            <tr class="@(sector.Activo ? "" : "table-secondary text-muted")">
+                <td>@sector.Nombre</td>
+                <td class="text-center">
+                    @if (sector.Activo)
+                    {
+                        <span class="badge bg-success">Activo</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">Inactivo</span>
+                    }
+                </td>
+                <td class="text-center">
+                    <a asp-action="Edit" asp-route-id="@sector.Id" class="btn btn-sm btn-outline-warning" title="Editar">
+                        <i class="bi bi-pencil"></i>
+                    </a>
+                    <form asp-action="ToggleActivo" asp-route-id="@sector.Id" method="post" class="d-inline">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-sm @(sector.Activo ? "btn-outline-secondary" : "btn-outline-success")"
+                                title="@(sector.Activo ? "Desactivar" : "Activar")">
+                            <i class="bi @(sector.Activo ? "bi-toggle-on" : "bi-toggle-off")"></i>
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        }
+        @if (!Model.Any())
+        {
+            <tr>
+                <td colspan="3" class="text-center text-muted py-3">No hay sectores registrados.</td>
+            </tr>
+        }
+    </tbody>
+</table>
