@@ -1,0 +1,61 @@
+@using GestionIT.Models.Enums
+@model (IEnumerable<GestionIT.Models.Entities.Usuario> Usuarios, List<GestionIT.Models.Entities.Celular> Celulares)
+
+<div class="table-responsive">
+    <table class="table table-sm table-hover align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>Nombre</th>
+                <th>Teléfono</th>
+                <th>Equipos</th>
+                <th>Alta</th>
+                <th>Estado</th>
+                <th class="text-center">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var u in Model.Usuarios)
+            {
+                var celular = Model.Celulares.FirstOrDefault(c => c.UsuarioId == u.Id);
+                <tr>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@u.Id" class="fw-semibold text-decoration-none">
+                            @u.NombreCompleto
+                        </a>
+                    </td>
+                    <td>@(celular?.Numero ?? "-")</td>
+                    <td>
+                        @if (u.Equipos.Any())
+                        {
+                            <span class="badge bg-primary">@u.Equipos.Count</span>
+                        }
+                        else
+                        {
+                            <span class="text-muted">-</span>
+                        }
+                    </td>
+                    <td>@u.FechaAlta.ToString("dd/MM/yyyy")</td>
+                    <td>
+                        @if (u.Estado == EstadoUsuario.Activo)
+                        {
+                            <span class="badge bg-success">Activo</span>
+                        }
+                        else if (u.Estado == EstadoUsuario.Transicion)
+                        {
+                            <span class="badge bg-warning text-dark">Transición</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">Baja @u.FechaBaja?.ToString("dd/MM/yyyy")</span>
+                        }
+                    </td>
+                    <td class="text-center">
+                        <a asp-action="Edit" asp-route-id="@u.Id" class="btn btn-sm btn-outline-warning" title="Editar">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

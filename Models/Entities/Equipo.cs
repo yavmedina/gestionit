@@ -59,5 +59,6 @@ namespace GestionIT.Models.Entities
         // Relaciones
         public ICollection<EquipoLicencia> EquipoLicencias { get; set; } = new List<EquipoLicencia>();
         public ICollection<HistorialEquipo> Historial { get; set; } = new List<HistorialEquipo>();
+        public ICollection<HistorialAsignacion> HistorialAsignaciones { get; set; } = new List<HistorialAsignacion>();
     }
 }

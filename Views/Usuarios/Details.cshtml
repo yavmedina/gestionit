@@ -1,4 +1,5 @@
 @model GestionIT.Models.Entities.Usuario
+@using GestionIT.Models.Enums
 
 @{
     ViewData["Title"] = "Detalle de Usuario";
@@ -39,29 +40,33 @@
                             @celular.Numero
                             <small class="text-muted ms-1">(@celular.Operadora)</small>
                         }
-                        else
-                        {
-                            <span class="text-muted">-</span>
-                        }
+                        else { <span class="text-muted">-</span> }
                     </dd>
-
-                    <dt class="col-sm-5">Fecha de Alta</dt>
-                    <dd class="col-sm-7">@Model.FechaAlta.ToString("dd/MM/yyyy")</dd>
-
-                    <dt class="col-sm-5">Fecha de Baja</dt>
-                    <dd class="col-sm-7">@(Model.FechaBaja?.ToString("dd/MM/yyyy") ?? "-")</dd>
 
                     <dt class="col-sm-5">Estado</dt>
                     <dd class="col-sm-7">
-                        @if (Model.Activo)
+                        @if (Model.Estado == EstadoUsuario.Activo)
                         {
                             <span class="badge bg-success">Activo</span>
+                        }
+                        else if (Model.Estado == EstadoUsuario.Transicion)
+                        {
+                            <span class="badge bg-warning text-dark">En Transición</span>
                         }
                         else
                         {
                             <span class="badge bg-secondary">Baja</span>
                         }
                     </dd>
+
+                    <dt class="col-sm-5">Fecha de Alta</dt>
+                    <dd class="col-sm-7">@Model.FechaAlta.ToString("dd/MM/yyyy")</dd>
+
+                    @if (Model.FechaBaja.HasValue)
+                    {
+                        <dt class="col-sm-5">Fecha de Baja</dt>
+                        <dd class="col-sm-7">@Model.FechaBaja.Value.ToString("dd/MM/yyyy")</dd>
+                    }
                 </dl>
             </div>
         </div>
@@ -72,9 +77,7 @@
             <div class="card-header fw-bold">Equipos Asignados</div>
             @if (!Model.Equipos.Any())
             {
-                <div class="card-body">
-                    <p class="text-muted mb-0">Sin equipos asignados.</p>
-                </div>
+                <div class="card-body"><p class="text-muted mb-0">Sin equipos asignados.</p></div>
             }
             else
             {
@@ -84,7 +87,7 @@
                             <tr>
                                 <th>Equipo</th>
                                 <th>Ubicación</th>
-                                <th class="text-center">Backup Azure</th>
+                                <th class="text-center">Backup</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -93,9 +96,7 @@
                                 <tr>
                                     <td>
                                         <a asp-controller="Equipos" asp-action="Details" asp-route-id="@eq.Id"
-                                           class="text-decoration-none fw-semibold">
-                                            @eq.Nombre
-                                        </a>
+                                           class="text-decoration-none fw-semibold">@eq.Nombre</a>
                                     </td>
                                     <td>@eq.Ubicacion?.Nombre</td>
                                     <td class="text-center">
@@ -115,5 +116,74 @@
                 </div>
             }
         </div>
+    </div>
+</div>
+
+@* Historial del usuario *@
+<div class="card mt-2">
+    <div class="card-header fw-bold d-flex justify-content-between align-items-center">
+        <span><i class="bi bi-clock-history me-2"></i>Historial</span>
+        <button class="btn btn-sm btn-primary" type="button"
+                data-bs-toggle="collapse" data-bs-target="#formHistorial">
+            <i class="bi bi-plus-lg"></i> Agregar
+        </button>
+    </div>
+
+    <div class="collapse" id="formHistorial">
+        <div class="card-body border-bottom">
+            <form asp-action="AgregarHistorial" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="usuarioId" value="@Model.Id" />
+                <div class="row g-2 align-items-end">
+                    <div class="col-md-2">
+                        <label class="form-label">Fecha</label>
+                        <input type="date" name="fecha" class="form-control"
+                               value="@DateTime.Now.ToString("yyyy-MM-dd")" />
+                    </div>
+                    <div class="col-md-8">
+                        <label class="form-label">Descripción</label>
+                        <input type="text" name="descripcion" class="form-control"
+                               placeholder="Ej: Se cambió la contraseña, usuario en transición por renuncia" required />
+                    </div>
+                    <div class="col-md-2">
+                        <button type="submit" class="btn btn-success w-100">
+                            <i class="bi bi-floppy"></i> Guardar
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="card-body p-0">
+        @if (!Model.Historial.Any())
+        {
+            <p class="text-muted text-center py-3 mb-0">Sin registros.</p>
+        }
+        else
+        {
+            <table class="table table-sm table-hover mb-0">
+                <tbody>
+                    @foreach (var h in Model.Historial.OrderByDescending(h => h.Fecha))
+                    {
+                        <tr>
+                            <td style="width:120px;" class="text-muted">@h.Fecha.ToString("dd/MM/yyyy")</td>
+                            <td>@h.Descripcion</td>
+                            <td style="width:40px;" class="text-end">
+                                <form asp-action="EliminarHistorial" method="post" class="d-inline"
+                                      onsubmit="return confirm('¿Eliminar esta entrada?')">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="historialId" value="@h.Id" />
+                                    <input type="hidden" name="usuarioId" value="@Model.Id" />
+                                    <button type="submit" class="btn btn-sm btn-link text-danger p-0">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
     </div>
 </div>

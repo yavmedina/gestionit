@@ -9,272 +9,319 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" />
 
     <style>
-        :root {
-            --sidebar-width: 230px;
-            --color-bwt: #CC0000;
-            --color-andemira: #C8961E;
-            --sidebar-bg: #1e1e2e;
-            --sidebar-text: #cdd6f4;
-            --sidebar-hover: #313244;
-            --sidebar-active: #45475a;
-        }
+            :root {
+                --sidebar-width: 230px;
+                --color-bwt: #CC0000;
+                --color-andemira: #C8961E;
+                --sidebar-bg: #1e1e2e;
+                --sidebar-text: #cdd6f4;
+                --sidebar-hover: #313244;
+                --sidebar-active: #45475a;
+            }
 
-        body {
-            margin: 0;
-            font-family: 'Segoe UI', sans-serif;
-            background: #f4f5f7;
-        }
+            body {
+                margin: 0;
+                font-family: 'Segoe UI', sans-serif;
+                background: #f4f5f7;
+            }
 
-        #sidebar {
-            width: var(--sidebar-width);
-            min-height: 100vh;
-            background: var(--sidebar-bg);
-            color: var(--sidebar-text);
-            display: flex;
-            flex-direction: column;
-            position: fixed;
-            top: 0;
-            left: 0;
-            z-index: 100;
-        }
+            #sidebar {
+                width: var(--sidebar-width);
+                min-height: 100vh;
+                background: var(--sidebar-bg);
+                color: var(--sidebar-text);
+                display: flex;
+                flex-direction: column;
+                position: fixed;
+                top: 0;
+                left: 0;
+                z-index: 100;
+            }
 
-        #sidebar .sidebar-header {
-            padding: 20px 16px 16px;
-            border-bottom: 1px solid #313244;
-        }
+                #sidebar .sidebar-header {
+                    padding: 20px 16px 16px;
+                    border-bottom: 1px solid #313244;
+                }
 
-        #sidebar .sidebar-header .app-title {
-            font-size: 0.78rem;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            color: #6c7086;
-            margin-bottom: 10px;
-        }
+                    #sidebar .sidebar-header .app-title {
+                        font-size: 0.78rem;
+                        text-transform: uppercase;
+                        letter-spacing: 0.1em;
+                        color: #6c7086;
+                        margin-bottom: 10px;
+                    }
 
-        .empresa-badge-sidebar {
-            display: inline-block;
-            padding: 5px 14px;
-            border-radius: 8px;
-            font-size: 0.85rem;
-            font-weight: 700;
-            letter-spacing: 0.06em;
-        }
+            .empresa-badge-sidebar {
+                display: inline-block;
+                padding: 5px 14px;
+                border-radius: 8px;
+                font-size: 0.85rem;
+                font-weight: 700;
+                letter-spacing: 0.06em;
+            }
 
-        .empresa-badge-sidebar.bwt {
-            color: var(--color-bwt);
-            border: 2px solid var(--color-bwt);
-            background: #2a1a1a;
-        }
+                .empresa-badge-sidebar.bwt {
+                    color: var(--color-bwt);
+                    border: 2px solid var(--color-bwt);
+                    background: #2a1a1a;
+                }
 
-        .empresa-badge-sidebar.andemira {
-            color: var(--color-andemira);
-            border: 2px solid var(--color-andemira);
-            background: #2a2210;
-        }
+                .empresa-badge-sidebar.andemira {
+                    color: var(--color-andemira);
+                    border: 2px solid var(--color-andemira);
+                    background: #2a2210;
+                }
 
-        #sidebar nav {
-            padding: 12px 8px;
-            flex: 1;
-        }
+            #sidebar nav {
+                padding: 12px 8px;
+                flex: 1;
+            }
 
-        .nav-section-title {
-            font-size: 0.68rem;
-            text-transform: uppercase;
-            letter-spacing: 0.12em;
-            color: #6c7086;
-            padding: 8px 10px 4px;
-            margin-top: 8px;
-        }
+            .nav-section-title {
+                font-size: 0.68rem;
+                text-transform: uppercase;
+                letter-spacing: 0.12em;
+                color: #6c7086;
+                padding: 8px 10px 4px;
+                margin-top: 8px;
+            }
 
-        .sidebar-link {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 9px 12px;
-            border-radius: 8px;
-            color: var(--sidebar-text);
-            text-decoration: none;
-            font-size: 0.9rem;
-            transition: background 0.15s;
-            margin-bottom: 2px;
-        }
+            .sidebar-link {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                padding: 9px 12px;
+                border-radius: 8px;
+                color: var(--sidebar-text);
+                text-decoration: none;
+                font-size: 0.9rem;
+                transition: background 0.15s;
+                margin-bottom: 2px;
+            }
 
-        .sidebar-link:hover { background: var(--sidebar-hover); color: #fff; }
-        .sidebar-link.active { background: var(--sidebar-active); color: #fff; }
-        .sidebar-link i { font-size: 1rem; width: 18px; text-align: center; }
+                .sidebar-link:hover {
+                    background: var(--sidebar-hover);
+                    color: #fff;
+                }
 
-        #sidebar .sidebar-footer {
-            padding: 12px 16px;
-            border-top: 1px solid #313244;
-            font-size: 0.75rem;
-            color: #6c7086;
-        }
+                .sidebar-link.active {
+                    background: var(--sidebar-active);
+                    color: #fff;
+                }
 
-        #main-content {
-            margin-left: var(--sidebar-width);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
+                .sidebar-link i {
+                    font-size: 1rem;
+                    width: 18px;
+                    text-align: center;
+                }
 
-        #topbar {
-            background: #fff;
-            border-bottom: 1px solid #e2e8f0;
-            padding: 12px 24px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            position: sticky;
-            top: 0;
-            z-index: 50;
-        }
+            #sidebar .sidebar-footer {
+                padding: 12px 16px;
+                border-top: 1px solid #313244;
+                font-size: 0.75rem;
+                color: #6c7086;
+            }
 
-        #topbar .empresa-badge {
-            font-size: 0.8rem;
-            font-weight: 600;
-            padding: 3px 10px;
-            border-radius: 20px;
-        }
+            #main-content {
+                margin-left: var(--sidebar-width);
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+            }
 
-        #topbar .empresa-badge.bwt {
-            background: #fff0f0;
-            color: var(--color-bwt);
-            border: 1px solid #ffcccc;
-        }
+            #topbar {
+                background: #fff;
+                border-bottom: 1px solid #e2e8f0;
+                padding: 12px 24px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                position: sticky;
+                top: 0;
+                z-index: 50;
+            }
 
-        #topbar .empresa-badge.andemira {
-            background: #fff8e6;
-            color: var(--color-andemira);
-            border: 1px solid #f5dfa0;
-        }
+                #topbar .empresa-badge {
+                    font-size: 0.8rem;
+                    font-weight: 600;
+                    padding: 3px 10px;
+                    border-radius: 20px;
+                }
 
-        .page-content { padding: 24px; flex: 1; }
+                    #topbar .empresa-badge.bwt {
+                        background: #fff0f0;
+                        color: var(--color-bwt);
+                        border: 1px solid #ffcccc;
+                    }
+
+                    #topbar .empresa-badge.andemira {
+                        background: #fff8e6;
+                        color: var(--color-andemira);
+                        border: 1px solid #f5dfa0;
+                    }
+
+            .page-content {
+                padding: 24px;
+                flex: 1;
+            }
+
+            .table .btn-outline-warning {
+                background-color: #fff3cd;
+            }
+
+            .table .btn-outline-info {
+                background-color: #cff4fc;
+            }
+
+            .table .btn-outline-danger {
+                background-color: #f8d7da;
+            }
+
+            .table .btn-outline-success {
+                background-color: #d1e7dd;
+            }
+
     </style>
 </head>
 <body>
 
-<div id="sidebar">
-    <div class="sidebar-header">
-        <div class="app-title">Gestión IT</div>
+    <div id="sidebar">
+        <div class="sidebar-header">
+            <div class="app-title">Gestión IT</div>
 
-        @* ── EMPRESA ACTIVA ────────────────────────────────────────────
+            @* ── EMPRESA ACTIVA ────────────────────────────────────────────
            Descomentá el bloque que corresponde a este servidor
            y comentá el otro.
         *@
 
-        @* BWT *@
-        <div class="empresa-badge-sidebar bwt">BWT</div>
+            @* BWT *@
+            <div class="empresa-badge-sidebar bwt">BWT</div>
 
-        @* Andemira (comentado)
+            @* Andemira (comentado)
         <div class="empresa-badge-sidebar andemira">ANDEMIRA</div>
         *@
+        </div>
+
+        <nav>
+            <a class="sidebar-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Home" ? "active" : "")"
+               asp-controller="Home" asp-action="Index">
+                <i class="bi bi-house-fill"></i> Principal
+            </a>
+
+            <div class="nav-section-title">Personal</div>
+
+            <a class="sidebar-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Equipos" ? "active" : "")"
+               asp-controller="Equipos" asp-action="Index">
+                <i class="bi bi-laptop"></i> Equipos
+            </a>
+
+            <a class="sidebar-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Celulares" ? "active" : "")"
+               asp-controller="Celulares" asp-action="Index">
+                <i class="bi bi-phone"></i> Celulares
+            </a>
+
+            <a class="sidebar-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Usuarios" ? "active" : "")"
+               asp-controller="Usuarios" asp-action="Index">
+                <i class="bi bi-person"></i> Usuarios
+            </a>
+
+            <a class="sidebar-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "UsuariosVPN" ? "active" : "")"
+               asp-controller="UsuariosVPN" asp-action="Index">
+                <i class="bi bi-shield-lock"></i> Usuarios VPN
+            </a>
+
+            <div class="nav-section-title">Infraestructura</div>
+
+            <a class="sidebar-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Impresoras" ? "active" : "")"
+               asp-controller="Impresoras" asp-action="Index">
+                <i class="bi bi-printer"></i> Impresoras
+            </a>
+
+            <a class="sidebar-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Servidores" ? "active" : "")"
+               asp-controller="Servidores" asp-action="Index">
+                <i class="bi bi-server"></i> Servidores
+            </a>
+
+            <a class="sidebar-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "DispositivosRed" ? "active" : "")"
+               asp-controller="DispositivosRed" asp-action="Index">
+                <i class="bi bi-diagram-3"></i> Dispositivos de Red
+            </a>
+
+            <a class="sidebar-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Wifi" ? "active" : "")"
+               asp-controller="Wifi" asp-action="Index">
+                <i class="bi bi-wifi"></i> AP - WiFi
+            </a>
+
+            <a class="sidebar-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Licencias" ? "active" : "")"
+               asp-controller="Licencias" asp-action="Index">
+                <i class="bi bi-key"></i> Licencias
+            </a>
+
+            <div class="nav-section-title">Catálogos</div>
+
+            <a class="sidebar-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Proveedores" ? "active" : "")"
+               asp-controller="Proveedores" asp-action="Index">
+                <i class="bi bi-truck"></i> Proveedores
+            </a>
+
+            <a class="sidebar-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "TiposSoftware" ? "active" : "")"
+               asp-controller="TiposSoftware" asp-action="Index">
+                <i class="bi bi-box"></i> Tipos de Software
+            </a>
+
+            <div class="nav-section-title">Configuración</div>
+
+            <a class="sidebar-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Sectores" ? "active" : "")"
+               asp-controller="Sectores" asp-action="Index">
+                <i class="bi bi-diagram-3"></i> Sectores
+            </a>
+
+            <a class="sidebar-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Ubicaciones" ? "active" : "")"
+               asp-controller="Ubicaciones" asp-action="Index">
+                <i class="bi bi-geo-alt"></i> Ubicaciones
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            Gestión IT v1.0 - Javier Medina
+        </div>
     </div>
 
-    <nav>
-        <a class="sidebar-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Home" ? "active" : "")"
-           href="/Home">
-            <i class="bi bi-house-fill"></i> Principal
-        </a>
+    <div id="main-content">
+        <div id="topbar">
+            <span class="text-muted" style="font-size:0.9rem;">@ViewData["Title"]</span>
 
-        <div class="nav-section-title">Personal</div>
+            @* BWT *@
+            <span class="empresa-badge bwt"><i class="bi bi-building"></i> BWT</span>
 
-        <a class="sidebar-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Equipos" ? "active" : "")"
-           href="/Equipos">
-            <i class="bi bi-laptop"></i> Equipos
-        </a>
-
-        <a class="sidebar-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Celulares" ? "active" : "")"
-           href="/Celulares">
-            <i class="bi bi-phone"></i> Celulares
-        </a>
-
-        <a class="sidebar-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Usuarios" ? "active" : "")"
-           href="/Usuarios">
-            <i class="bi bi-person"></i> Usuarios
-        </a>
-
-        <div class="nav-section-title">Infraestructura</div>
-
-        <a class="sidebar-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Impresoras" ? "active" : "")"
-           href="/Impresoras">
-            <i class="bi bi-printer"></i> Impresoras
-        </a>
-
-        <a class="sidebar-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Servidores" ? "active" : "")"
-           href="/Servidores">
-            <i class="bi bi-server"></i> Servidores
-        </a>
-
-        <a class="sidebar-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Licencias" ? "active" : "")"
-           href="/Licencias">
-            <i class="bi bi-key"></i> Licencias
-        </a>
-
-        <div class="nav-section-title">Catálogos</div>
-
-        <a class="sidebar-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Proveedores" ? "active" : "")"
-           href="/Proveedores">
-            <i class="bi bi-truck"></i> Proveedores
-        </a>
-
-        <a class="sidebar-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "TiposSoftware" ? "active" : "")"
-           href="/TiposSoftware">
-            <i class="bi bi-box"></i> Tipos de Software
-        </a>
-
-        <div class="nav-section-title">Configuración</div>
-
-        <a class="sidebar-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Sectores" ? "active" : "")"
-           href="/Sectores">
-            <i class="bi bi-diagram-3"></i> Sectores
-        </a>
-
-        <a class="sidebar-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Ubicaciones" ? "active" : "")"
-           href="/Ubicaciones">
-            <i class="bi bi-geo-alt"></i> Ubicaciones
-        </a>
-    </nav>
-
-    <div class="sidebar-footer">
-        Gestión IT v1.0 - Javier Medina
-    </div>
-</div>
-
-<div id="main-content">
-    <div id="topbar">
-        <span class="text-muted" style="font-size:0.9rem;">@ViewData["Title"]</span>
-
-        @* BWT *@
-        <span class="empresa-badge bwt"><i class="bi bi-building"></i> BWT</span>
-
-        @* Andemira (comentado)
+            @* Andemira (comentado)
         <span class="empresa-badge andemira"><i class="bi bi-building"></i> Andemira</span>
         *@
+        </div>
+
+        <div class="page-content">
+            @if (TempData["Exito"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <i class="bi bi-check-circle-fill me-2"></i>@TempData["Exito"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>@TempData["Error"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+
+            @RenderBody()
+        </div>
     </div>
 
-    <div class="page-content">
-        @if (TempData["Exito"] != null)
-        {
-            <div class="alert alert-success alert-dismissible fade show" role="alert">
-                <i class="bi bi-check-circle-fill me-2"></i>@TempData["Exito"]
-                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-            </div>
-        }
-
-        @if (TempData["Error"] != null)
-        {
-            <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                <i class="bi bi-exclamation-triangle-fill me-2"></i>@TempData["Error"]
-                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-            </div>
-        }
-
-        @RenderBody()
-    </div>
-</div>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
-@await RenderSectionAsync("Scripts", required: false)
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
 
 </body>
 </html>

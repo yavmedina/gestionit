@@ -1,0 +1,77 @@
+@model GestionIT.Models.Entities.DispositivoRed
+
+@{
+    ViewData["Title"] = "Detalle Dispositivo de Red";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>@Model.Nombre</h2>
+    <div class="d-flex gap-2">
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+            <i class="bi bi-pencil"></i> Editar
+        </a>
+        <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">
+            <i class="bi bi-trash"></i> Eliminar
+        </a>
+        <a asp-action="Index" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Volver
+        </a>
+    </div>
+</div>
+
+<div class="card" style="max-width: 520px;">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-4">Nombre</dt>
+            <dd class="col-sm-8">@Model.Nombre</dd>
+
+            <dt class="col-sm-4">Tipo</dt>
+            <dd class="col-sm-8">@Model.Tipo</dd>
+
+            <dt class="col-sm-4">Modelo</dt>
+            <dd class="col-sm-8">@(Model.Modelo ?? "-")</dd>
+
+            <dt class="col-sm-4">N° de Serie</dt>
+            <dd class="col-sm-8">@(Model.NumeroSerie ?? "-")</dd>
+
+            <dt class="col-sm-4">IP</dt>
+            <dd class="col-sm-8">@(Model.IP ?? "-")</dd>
+
+            <dt class="col-sm-4">Usuario</dt>
+            <dd class="col-sm-8">@(Model.Usuario ?? "-")</dd>
+
+            <dt class="col-sm-4">Password</dt>
+            <dd class="col-sm-8">
+                @if (!string.IsNullOrEmpty(Model.Password))
+                {
+                    <span id="pwOculto">••••••••</span>
+                    <span id="pwVisible" class="d-none">@Model.Password</span>
+                    <button type="button" class="btn btn-sm btn-link p-0 ms-1" id="btnPw">
+                        <i class="bi bi-eye"></i>
+                    </button>
+                }
+                else
+                {
+                    <span class="text-muted">-</span>
+                }
+            </dd>
+
+            <dt class="col-sm-4">Ubicación</dt>
+            <dd class="col-sm-8">@(Model.Ubicacion?.Nombre ?? "-")</dd>
+        </dl>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    const btn = document.getElementById('btnPw');
+    if (btn) {
+        btn.addEventListener('click', function () {
+            document.getElementById('pwOculto').classList.toggle('d-none');
+            document.getElementById('pwVisible').classList.toggle('d-none');
+            this.querySelector('i').classList.toggle('bi-eye');
+            this.querySelector('i').classList.toggle('bi-eye-slash');
+        });
+    }
+</script>
+}

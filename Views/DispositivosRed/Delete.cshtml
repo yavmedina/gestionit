@@ -1,0 +1,35 @@
+@model GestionIT.Models.Entities.DispositivoRed
+
+@{
+    ViewData["Title"] = "Eliminar Dispositivo de Red";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Eliminar Dispositivo de Red</h2>
+    <a asp-action="Index" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Volver</a>
+</div>
+
+<div class="alert alert-danger">
+    <strong>¿Estás seguro que querés eliminar "@Model.Nombre"?</strong>
+</div>
+
+<div class="card mb-3" style="max-width: 400px;">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-4">Nombre</dt>
+            <dd class="col-sm-8">@Model.Nombre</dd>
+            <dt class="col-sm-4">Tipo</dt>
+            <dd class="col-sm-8">@Model.Tipo</dd>
+            <dt class="col-sm-4">Ubicación</dt>
+            <dd class="col-sm-8">@(Model.Ubicacion?.Nombre ?? "-")</dd>
+        </dl>
+    </div>
+</div>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Id" />
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-danger"><i class="bi bi-trash"></i> Sí, eliminar</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </div>
+</form>

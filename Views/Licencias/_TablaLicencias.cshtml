@@ -1,6 +1,26 @@
 @model IEnumerable<GestionIT.Models.Entities.Licencia>
 @using GestionIT.Models.Enums
 
+@{
+    string ClaseVencimiento(DateTime? fecha)
+    {
+        if (!fecha.HasValue) return "";
+        var dias = (fecha.Value - DateTime.Today).TotalDays;
+        if (dias <= 30) return "table-danger";
+        if (dias <= 60) return "table-warning";
+        return "table-info";
+    }
+
+    string IconoVencimiento(DateTime? fecha)
+    {
+        if (!fecha.HasValue) return "";
+        var dias = (fecha.Value - DateTime.Today).TotalDays;
+        if (dias <= 30) return "🔴";
+        if (dias <= 60) return "🟠";
+        return "🔵";
+    }
+}
+
 <div class="table-responsive">
     <table class="table table-sm table-hover align-middle">
         <thead class="table-dark">
@@ -18,9 +38,9 @@
         <tbody>
             @foreach (var l in Model)
             {
-                var venceProximo = l.FechaVencimiento.HasValue && l.FechaVencimiento.Value <= DateTime.Today.AddDays(30);
+                var claseVenc = l.FechaVencimiento.HasValue ? ClaseVencimiento(l.FechaVencimiento) : "";
                 var enUso = l.EquipoLicencias.Count(el => el.Activo);
-                <tr class="@(venceProximo ? "table-warning" : "")">
+                <tr class="@claseVenc">
                     <td>
                         <a asp-action="Details" asp-route-id="@l.Id" class="fw-semibold text-decoration-none">
                             @l.TipoSoftware?.Nombre
@@ -29,19 +49,23 @@
                     <td>@(l.Version ?? "-")</td>
                     <td><code>@l.ClaveSerial</code></td>
                     <td>
-                        @if (l.TipoLicencia == TipoLicencia.Suscripcion)
+                        @if (l.TipoLicencia == TipoLicencia.Perpetua)
+                        {
+                            <span class="badge bg-secondary">Perpetua</span>
+                        }
+                        else if (l.TipoLicencia == TipoLicencia.Suscripcion)
                         {
                             <span class="badge bg-info text-dark">Suscripción</span>
                         }
                         else
                         {
-                            <span class="badge bg-secondary">Perpetua</span>
+                            <span class="badge bg-primary">Vol. @enUso/@l.CantidadTotal</span>
                         }
                     </td>
                     <td>
-                        @if (l.CantidadTotal.HasValue)
+                        @if (l.TipoLicencia == TipoLicencia.SuscripcionVolumen)
                         {
-                            var pct = l.CantidadTotal > 0 ? (enUso * 100 / l.CantidadTotal) : 0;
+                            var disponibles = l.CantidadTotal - enUso;
                             <span class="badge @(enUso >= l.CantidadTotal ? "bg-danger" : "bg-success")">
                                 @enUso / @l.CantidadTotal
                             </span>
@@ -54,13 +78,8 @@
                     <td>
                         @if (l.FechaVencimiento.HasValue)
                         {
-                            <span class="@(venceProximo ? "text-danger fw-bold" : "")">
-                                @l.FechaVencimiento.Value.ToString("dd/MM/yyyy")
-                                @if (venceProximo)
-                                {
-                                    <i class="bi bi-exclamation-triangle-fill ms-1"></i>
-                                }
-                            </span>
+                            @IconoVencimiento(l.FechaVencimiento)
+                            <span class="ms-1">@l.FechaVencimiento.Value.ToString("dd/MM/yyyy")</span>
                         }
                         else
                         {
@@ -68,9 +87,9 @@
                         }
                     </td>
                     <td>
-                        @if (l.CantidadTotal.HasValue)
+                        @if (l.TipoLicencia == TipoLicencia.SuscripcionVolumen)
                         {
-                            <small class="text-muted">Ver detalle para equipos</small>
+                            <small class="text-muted">Ver detalle</small>
                         }
                         else
                         {

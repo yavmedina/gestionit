@@ -1,4 +1,5 @@
 @model GestionIT.Models.Entities.Usuario
+@using GestionIT.Models.Enums
 
 @{
     ViewData["Title"] = "Editar Usuario";
@@ -12,7 +13,7 @@
 <form asp-action="Edit" style="max-width: 480px;">
     <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
     <input type="hidden" asp-for="Id" />
-
+    <input type="hidden" name="estadoAnterior" value="@Model.Estado.ToString()" />
     <div class="card mb-3">
         <div class="card-body">
             <div class="row g-3">
@@ -21,25 +22,43 @@
                     <input asp-for="NombreCompleto" class="form-control" />
                     <span asp-validation-for="NombreCompleto" class="text-danger"></span>
                 </div>
-                <div class="col-md-8">
+                <div class="col-md-6">
                     <label asp-for="SectorId" class="form-label">Sector *</label>
                     <select asp-for="SectorId" asp-items="ViewBag.Sectores" class="form-select">
                         <option value="">-- Seleccionar --</option>
                     </select>
+                    <span asp-validation-for="SectorId" class="text-danger"></span>
                 </div>
-                <div class="col-md-4">
+                <div class="col-md-6">
+                    <label asp-for="Estado" class="form-label">Estado *</label>
+                    <select asp-for="Estado" asp-items="ViewBag.Estados" class="form-select" id="estadoSelect">
+                    </select>
+                </div>
+                <div class="col-md-12" id="divComentario" style="display:none;">
+                    <div class="row g-2">
+                        <div class="col-md-3">
+                            <label class="form-label">Fecha del cambio</label>
+                            <input type="date" name="fechaCambioEstado" class="form-control"
+                                   value="@DateTime.Now.ToString("yyyy-MM-dd")" />
+                        </div>
+                        <div class="col-md-9">
+                            <label class="form-label">Motivo</label>
+                            <input type="text" name="comentarioEstado" class="form-control"
+                                   placeholder="Ej: Renunció, queda en transición hasta ingreso de reemplazo" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
                     <label asp-for="FechaAlta" class="form-label">Fecha de Alta *</label>
                     <input asp-for="FechaAlta" class="form-control" type="date" />
                 </div>
-                <div class="col-md-4">
+                <div class="col-md-6" id="divFechaBaja" style="display:none;">
                     <label asp-for="FechaBaja" class="form-label">Fecha de Baja</label>
                     <input asp-for="FechaBaja" class="form-control" type="date" />
-                    <div class="form-text">Solo al dar de baja.</div>
                 </div>
             </div>
         </div>
     </div>
-
     <div class="d-flex gap-2">
         <button type="submit" class="btn btn-primary"><i class="bi bi-floppy"></i> Guardar Cambios</button>
         <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
@@ -48,4 +67,22 @@
 
 @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        const estadoAnterior = '@Model.Estado.ToString()';
+
+        function actualizarCampos() {
+            const estado = document.getElementById('estadoSelect').value;
+            const cambio = estado !== estadoAnterior;
+
+            document.getElementById('divFechaBaja').style.display =
+                estado === 'Baja' ? 'block' : 'none';
+
+            // Mostrar motivo solo si el estado cambió y es Transicion o Baja
+            document.getElementById('divComentario').style.display =
+                cambio && (estado === 'Transicion' || estado === 'Baja') ? 'block' : 'none';
+        }
+
+        document.getElementById('estadoSelect').addEventListener('change', actualizarCampos);
+        actualizarCampos();
+    </script>
 }

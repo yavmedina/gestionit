@@ -43,6 +43,26 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2VsdWxhcmVzXEluZGV4LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
+[D:/BWT_PROYECTO/BWTSistemaGestion/GestionIT/Views/DispositivosRed/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGlzcG9zaXRpdm9zUmVkXENyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/BWT_PROYECTO/BWTSistemaGestion/GestionIT/Views/DispositivosRed/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGlzcG9zaXRpdm9zUmVkXERlbGV0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/BWT_PROYECTO/BWTSistemaGestion/GestionIT/Views/DispositivosRed/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGlzcG9zaXRpdm9zUmVkXERldGFpbHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/BWT_PROYECTO/BWTSistemaGestion/GestionIT/Views/DispositivosRed/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGlzcG9zaXRpdm9zUmVkXEVkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/BWT_PROYECTO/BWTSistemaGestion/GestionIT/Views/DispositivosRed/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGlzcG9zaXRpdm9zUmVkXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
 [D:/BWT_PROYECTO/BWTSistemaGestion/GestionIT/Views/Equipos/Create.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRXF1aXBvc1xDcmVhdGUuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
@@ -61,6 +81,10 @@ build_metadata.AdditionalFiles.CssScope =
 
 [D:/BWT_PROYECTO/BWTSistemaGestion/GestionIT/Views/Equipos/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRXF1aXBvc1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/BWT_PROYECTO/BWTSistemaGestion/GestionIT/Views/Equipos/Reasignar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRXF1aXBvc1xSZWFzaWduYXIuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
 [D:/BWT_PROYECTO/BWTSistemaGestion/GestionIT/Views/Home/Index.cshtml]
@@ -203,6 +227,26 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVWJpY2FjaW9uZXNcSW5kZXguY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
+[D:/BWT_PROYECTO/BWTSistemaGestion/GestionIT/Views/UsuariosVPN/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXN1YXJpb3NWUE5cQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/BWT_PROYECTO/BWTSistemaGestion/GestionIT/Views/UsuariosVPN/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXN1YXJpb3NWUE5cRGVsZXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/BWT_PROYECTO/BWTSistemaGestion/GestionIT/Views/UsuariosVPN/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXN1YXJpb3NWUE5cRGV0YWlscy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/BWT_PROYECTO/BWTSistemaGestion/GestionIT/Views/UsuariosVPN/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXN1YXJpb3NWUE5cRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/BWT_PROYECTO/BWTSistemaGestion/GestionIT/Views/UsuariosVPN/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXN1YXJpb3NWUE5cSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
 [D:/BWT_PROYECTO/BWTSistemaGestion/GestionIT/Views/Usuarios/Create.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXN1YXJpb3NcQ3JlYXRlLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
@@ -221,6 +265,34 @@ build_metadata.AdditionalFiles.CssScope =
 
 [D:/BWT_PROYECTO/BWTSistemaGestion/GestionIT/Views/Usuarios/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXN1YXJpb3NcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/BWT_PROYECTO/BWTSistemaGestion/GestionIT/Views/Usuarios/Transicion.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXN1YXJpb3NcVHJhbnNpY2lvbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/BWT_PROYECTO/BWTSistemaGestion/GestionIT/Views/Usuarios/_TablaUsuarios.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXN1YXJpb3NcX1RhYmxhVXN1YXJpb3MuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/BWT_PROYECTO/BWTSistemaGestion/GestionIT/Views/Wifi/CrearAP.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcV2lmaVxDcmVhckFQLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/BWT_PROYECTO/BWTSistemaGestion/GestionIT/Views/Wifi/CrearRed.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcV2lmaVxDcmVhclJlZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/BWT_PROYECTO/BWTSistemaGestion/GestionIT/Views/Wifi/EditarAP.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcV2lmaVxFZGl0YXJBUC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/BWT_PROYECTO/BWTSistemaGestion/GestionIT/Views/Wifi/EditarRed.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcV2lmaVxFZGl0YXJSZWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/BWT_PROYECTO/BWTSistemaGestion/GestionIT/Views/Wifi/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcV2lmaVxJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
 [D:/BWT_PROYECTO/BWTSistemaGestion/GestionIT/Views/_ViewImports.cshtml]

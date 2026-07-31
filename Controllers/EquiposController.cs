@@ -1,5 +1,6 @@
 using GestionIT.Data;
 using GestionIT.Models.Entities;
+using GestionIT.Models.Enums;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -39,11 +40,23 @@ namespace GestionIT.Controllers
                     .ThenInclude(u => u!.Sector)
                 .Include(e => e.Ubicacion)
                 .Include(e => e.Proveedor)
-                .Include(e => e.EquipoLicencias)
+                .Include(e => e.EquipoLicencias.Where(el => el.Activo))
                     .ThenInclude(el => el.Licencia)
                         .ThenInclude(l => l.TipoSoftware)
                 .Include(e => e.Historial)
+                .Include(e => e.HistorialAsignaciones)
+                    .ThenInclude(h => h.UsuarioAnterior)
+                .Include(e => e.HistorialAsignaciones)
+                    .ThenInclude(h => h.UsuarioNuevo)
                 .FirstOrDefaultAsync(e => e.Id == id);
+
+            // Licencias individuales asignadas a este equipo
+            var licenciasIndividuales = await _context.Licencias
+                .Include(l => l.TipoSoftware)
+                .Where(l => l.EquipoId == id)
+                .ToListAsync();
+
+            ViewBag.LicenciasIndividuales = licenciasIndividuales;
 
             if (equipo == null) return NotFound();
             return View(equipo);
@@ -67,6 +80,7 @@ namespace GestionIT.Controllers
             ModelState.Remove("Proveedor");
             ModelState.Remove("EquipoLicencias");
             ModelState.Remove("Historial");
+            ModelState.Remove("HistorialAsignaciones");
             if (equipo.ProveedorId == 0) equipo.ProveedorId = null;
             if (equipo.UsuarioId == 0) equipo.UsuarioId = null;
             if (equipo.Usuario2Id == 0) equipo.Usuario2Id = null;
@@ -110,6 +124,7 @@ namespace GestionIT.Controllers
             ModelState.Remove("Proveedor");
             ModelState.Remove("EquipoLicencias");
             ModelState.Remove("Historial");
+            ModelState.Remove("HistorialAsignaciones");
             if (equipo.ProveedorId == 0) equipo.ProveedorId = null;
             if (equipo.UsuarioId == 0) equipo.UsuarioId = null;
             if (equipo.Usuario2Id == 0) equipo.Usuario2Id = null;
@@ -133,6 +148,54 @@ namespace GestionIT.Controllers
 
             CargarDropdowns(equipo.UsuarioId, equipo.Usuario2Id, equipo.UbicacionId, equipo.ProveedorId);
             return View(equipo);
+        }
+
+        // GET: Equipos/Reasignar/5
+        public async Task<IActionResult> Reasignar(int? id)
+        {
+            if (id == null) return NotFound();
+
+            var equipo = await _context.Equipos
+                .Include(e => e.Usuario)
+                .Include(e => e.Usuario2)
+                .FirstOrDefaultAsync(e => e.Id == id);
+
+            if (equipo == null) return NotFound();
+
+            var usuarios = await _context.Usuarios
+                .Where(u => u.Estado == EstadoUsuario.Activo)
+                .OrderBy(u => u.NombreCompleto)
+                .ToListAsync();
+
+            ViewBag.Usuarios = new SelectList(usuarios, "Id", "NombreCompleto");
+            ViewBag.Usuarios2 = new SelectList(usuarios, "Id", "NombreCompleto");
+            return View(equipo);
+        }
+
+        // POST: Equipos/Reasignar/5
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Reasignar(int id, int? nuevoUsuarioId, int? nuevoUsuario2Id, string? comentario)
+        {
+            var equipo = await _context.Equipos.FindAsync(id);
+            if (equipo == null) return NotFound();
+
+            _context.HistorialAsignaciones.Add(new HistorialAsignacion
+            {
+                EquipoId = id,
+                UsuarioAnteriorId = equipo.UsuarioId,
+                UsuarioNuevoId = nuevoUsuarioId == 0 ? null : nuevoUsuarioId,
+                Fecha = DateTime.Now,
+                Comentario = comentario?.Trim()
+            });
+
+            equipo.UsuarioId = nuevoUsuarioId == 0 ? null : nuevoUsuarioId;
+            equipo.Usuario2Id = nuevoUsuario2Id == 0 ? null : nuevoUsuario2Id;
+            equipo.FechaModificacion = DateTime.Now;
+
+            await _context.SaveChangesAsync();
+            TempData["Exito"] = $"Equipo \"{equipo.Nombre}\" reasignado correctamente.";
+            return RedirectToAction(nameof(Details), new { id });
         }
 
         // GET: Equipos/Delete/5
@@ -172,13 +235,12 @@ namespace GestionIT.Controllers
         {
             if (!string.IsNullOrWhiteSpace(descripcion))
             {
-                var entrada = new HistorialEquipo
+                _context.HistorialEquipo.Add(new HistorialEquipo
                 {
                     EquipoId = equipoId,
                     Fecha = fecha,
                     Descripcion = descripcion.Trim()
-                };
-                _context.HistorialEquipo.Add(entrada);
+                });
                 await _context.SaveChangesAsync();
                 TempData["Exito"] = "Entrada agregada al historial.";
             }
@@ -217,7 +279,7 @@ namespace GestionIT.Controllers
         private void CargarDropdowns(int? usuarioId = null, int? usuario2Id = null, int? ubicacionId = null, int? proveedorId = null)
         {
             var usuarios = _context.Usuarios
-                .Where(u => u.FechaBaja == null)
+                .Where(u => u.Estado == EstadoUsuario.Activo)
                 .OrderBy(u => u.NombreCompleto)
                 .ToList();
 

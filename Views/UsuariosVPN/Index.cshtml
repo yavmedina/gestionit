@@ -1,0 +1,73 @@
+@model IEnumerable<GestionIT.Models.Entities.UsuarioVPN>
+
+@{
+    ViewData["Title"] = "Usuarios VPN";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Usuarios VPN</h2>
+    <a asp-action="Create" class="btn btn-primary">
+        <i class="bi bi-plus-lg"></i> Nuevo Usuario VPN
+    </a>
+</div>
+
+<table class="table table-sm table-hover align-middle">
+    <thead class="table-dark">
+        <tr>
+            <th>Nombre</th>
+            <th>Usuario AD</th>
+            <th>Recursos</th>
+            <th>Alta</th>
+            <th>Estado</th>
+            <th class="text-center">Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var u in Model)
+        {
+            <tr class="@(u.Activo ? "" : "table-secondary text-muted")">
+                <td>
+                    <a asp-action="Details" asp-route-id="@u.Id" class="fw-semibold text-decoration-none">
+                        @u.NombreCompleto
+                    </a>
+                </td>
+                <td><code>@u.UsuarioAD</code></td>
+                <td>
+                    <small>
+                        @u.Recurso1
+                        @if (!string.IsNullOrEmpty(u.Recurso2))
+                        {
+                            <br />@u.Recurso2
+                        }
+                        @if (!string.IsNullOrEmpty(u.Recurso3))
+                        {
+                            <br />@u.Recurso3
+                        }
+                    </small>
+                </td>
+                <td>@u.FechaAlta.ToString("dd/MM/yyyy")</td>
+                <td>
+                    @if (u.Activo)
+                    {
+                        <span class="badge bg-success">Activo</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">Baja @u.FechaBaja?.ToString("dd/MM/yyyy")</span>
+                    }
+                </td>
+                <td class="text-center">
+                    <a asp-action="Edit" asp-route-id="@u.Id" class="btn btn-sm btn-outline-warning" title="Editar">
+                        <i class="bi bi-pencil"></i>
+                    </a>
+                </td>
+            </tr>
+        }
+        @if (!Model.Any())
+        {
+            <tr>
+                <td colspan="6" class="text-center text-muted py-3">No hay usuarios VPN registrados.</td>
+            </tr>
+        }
+    </tbody>
+</table>

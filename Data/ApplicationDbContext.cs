@@ -1,4 +1,5 @@
 using GestionIT.Models.Entities;
+using GestionIT.Models.Enums;
 using Microsoft.EntityFrameworkCore;
 
 namespace GestionIT.Data
@@ -14,14 +15,20 @@ namespace GestionIT.Data
         public DbSet<Ubicacion> Ubicaciones { get; set; }
         public DbSet<Sector> Sectores { get; set; }
         public DbSet<Usuario> Usuarios { get; set; }
+        public DbSet<HistorialUsuario> HistorialUsuario { get; set; }
+        public DbSet<UsuarioVPN> UsuariosVPN { get; set; }
         public DbSet<Celular> Celulares { get; set; }
         public DbSet<Proveedor> Proveedores { get; set; }
         public DbSet<TipoSoftware> TiposSoftware { get; set; }
         public DbSet<Equipo> Equipos { get; set; }
+        public DbSet<HistorialAsignacion> HistorialAsignaciones { get; set; }
         public DbSet<Licencia> Licencias { get; set; }
         public DbSet<EquipoLicencia> EquipoLicencias { get; set; }
         public DbSet<Impresora> Impresoras { get; set; }
         public DbSet<Servidor> Servidores { get; set; }
+        public DbSet<RedWifi> RedesWifi { get; set; }
+        public DbSet<AccesPoint> AccesPoints { get; set; }
+        public DbSet<DispositivoRed> DispositivosRed { get; set; }
         public DbSet<HistorialEquipo> HistorialEquipo { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -67,13 +74,43 @@ namespace GestionIT.Data
                 entity.ToTable("Usuarios");
                 entity.HasKey(u => u.Id);
                 entity.Property(u => u.NombreCompleto).IsRequired().HasMaxLength(200);
+                entity.Property(u => u.Estado).HasConversion<string>().HasDefaultValue(EstadoUsuario.Activo);
                 entity.Property(u => u.FechaAlta).HasDefaultValueSql("GETDATE()");
                 entity.Ignore(u => u.Activo);
+                entity.Ignore(u => u.EnTransicion);
 
                 entity.HasOne(u => u.Sector)
                       .WithMany(s => s.Usuarios)
                       .HasForeignKey(u => u.SectorId)
                       .OnDelete(DeleteBehavior.Restrict);
+            });
+
+            // ── HistorialUsuario ──────────────────────────────────────
+            modelBuilder.Entity<HistorialUsuario>(entity =>
+            {
+                entity.ToTable("HistorialUsuario");
+                entity.HasKey(h => h.Id);
+                entity.Property(h => h.Fecha).HasDefaultValueSql("GETDATE()");
+                entity.Property(h => h.Descripcion).IsRequired();
+
+                entity.HasOne(h => h.Usuario)
+                      .WithMany(u => u.Historial)
+                      .HasForeignKey(h => h.UsuarioId)
+                      .OnDelete(DeleteBehavior.Cascade);
+            });
+
+            // ── UsuarioVPN ────────────────────────────────────────────
+            modelBuilder.Entity<UsuarioVPN>(entity =>
+            {
+                entity.ToTable("UsuariosVPN");
+                entity.HasKey(u => u.Id);
+                entity.Property(u => u.NombreCompleto).IsRequired().HasMaxLength(200);
+                entity.Property(u => u.UsuarioAD).IsRequired().HasMaxLength(100);
+                entity.Property(u => u.Recurso1).IsRequired().HasMaxLength(300);
+                entity.Property(u => u.Recurso2).HasMaxLength(300);
+                entity.Property(u => u.Recurso3).HasMaxLength(300);
+                entity.Property(u => u.FechaAlta).HasDefaultValueSql("GETDATE()");
+                entity.Ignore(u => u.Activo);
             });
 
             // ── Celular ───────────────────────────────────────────────
@@ -149,6 +186,35 @@ namespace GestionIT.Data
                       .WithMany(p => p.Equipos)
                       .HasForeignKey(eq => eq.ProveedorId)
                       .OnDelete(DeleteBehavior.SetNull);
+
+                entity.HasMany(eq => eq.HistorialAsignaciones)
+                      .WithOne(h => h.Equipo)
+                      .HasForeignKey(h => h.EquipoId)
+                      .OnDelete(DeleteBehavior.Cascade);
+            });
+
+            // ── HistorialAsignacion ───────────────────────────────────
+            modelBuilder.Entity<HistorialAsignacion>(entity =>
+            {
+                entity.ToTable("HistorialAsignaciones");
+                entity.HasKey(h => h.Id);
+                entity.Property(h => h.Fecha).HasDefaultValueSql("GETDATE()");
+                entity.Property(h => h.Comentario).HasMaxLength(500);
+
+                entity.HasOne(h => h.Equipo)
+                      .WithMany(e => e.HistorialAsignaciones)
+                      .HasForeignKey(h => h.EquipoId)
+                      .OnDelete(DeleteBehavior.Cascade);
+
+                entity.HasOne(h => h.UsuarioAnterior)
+                      .WithMany()
+                      .HasForeignKey(h => h.UsuarioAnteriorId)
+                      .OnDelete(DeleteBehavior.NoAction);
+
+                entity.HasOne(h => h.UsuarioNuevo)
+                      .WithMany()
+                      .HasForeignKey(h => h.UsuarioNuevoId)
+                      .OnDelete(DeleteBehavior.NoAction);
             });
 
             // ── Licencia ──────────────────────────────────────────────
@@ -253,9 +319,42 @@ namespace GestionIT.Data
                       .OnDelete(DeleteBehavior.Restrict);
             });
 
+            modelBuilder.Entity<RedWifi>(entity => {
+                entity.ToTable("RedesWifi");
+                entity.HasKey(r => r.Id);
+                entity.Property(r => r.SSID).IsRequired().HasMaxLength(100);
+                entity.Property(r => r.Clave).IsRequired().HasMaxLength(200);
+            });
+
+            modelBuilder.Entity<AccesPoint>(entity => {
+                entity.ToTable("AccesPoints");
+                entity.HasKey(a => a.Id);
+                entity.Property(a => a.Nombre).IsRequired().HasMaxLength(100);
+                entity.Property(a => a.Modelo).HasMaxLength(100);
+                entity.Property(a => a.MacAddress).HasMaxLength(50);
+                entity.Property(a => a.IP).HasMaxLength(50);
+            });
+
+            // ── DispositivoRed ────────────────────────────────────────
+            modelBuilder.Entity<DispositivoRed>(entity => {
+                entity.ToTable("DispositivosRed");
+                entity.HasKey(d => d.Id);
+                entity.Property(d => d.Nombre).IsRequired().HasMaxLength(100);
+                entity.Property(d => d.Tipo).IsRequired().HasMaxLength(100);
+                entity.Property(d => d.Modelo).HasMaxLength(100);
+                entity.Property(d => d.IP).HasMaxLength(50);
+                entity.Property(d => d.Usuario).HasMaxLength(100);
+                entity.Property(d => d.Password).HasMaxLength(200);
+                entity.Property(d => d.NumeroSerie).HasMaxLength(100);
+
+                entity.HasOne(d => d.Ubicacion)
+                      .WithMany()
+                      .HasForeignKey(d => d.UbicacionId)
+                      .OnDelete(DeleteBehavior.SetNull);
+            });
+
             // ── HistorialEquipo ───────────────────────────────────────
-            modelBuilder.Entity<HistorialEquipo>(entity =>
-            {
+            modelBuilder.Entity<HistorialEquipo>(entity => {
                 entity.ToTable("HistorialEquipo");
                 entity.HasKey(h => h.Id);
                 entity.Property(h => h.Fecha).HasDefaultValueSql("GETDATE()");

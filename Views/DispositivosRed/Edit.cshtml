@@ -1,0 +1,65 @@
+@model GestionIT.Models.Entities.DispositivoRed
+
+@{
+    ViewData["Title"] = "Editar Dispositivo de Red";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Editar: <span class="text-primary">@Model.Nombre</span></h2>
+    <a asp-action="Index" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Volver</a>
+</div>
+
+<form asp-action="Edit" style="max-width: 560px;">
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+    <input type="hidden" asp-for="Id" />
+    <div class="card mb-3">
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="Nombre" class="form-label">Nombre *</label>
+                    <input asp-for="Nombre" class="form-control" />
+                    <span asp-validation-for="Nombre" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Tipo" class="form-label">Tipo *</label>
+                    <input asp-for="Tipo" class="form-control" />
+                    <span asp-validation-for="Tipo" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Modelo" class="form-label">Modelo</label>
+                    <input asp-for="Modelo" class="form-control" />
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="NumeroSerie" class="form-label">N° de Serie</label>
+                    <input asp-for="NumeroSerie" class="form-control" />
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="IP" class="form-label">IP</label>
+                    <input asp-for="IP" class="form-control" />
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="UbicacionId" class="form-label">Ubicación</label>
+                    <select asp-for="UbicacionId" asp-items="ViewBag.Ubicaciones" class="form-select">
+                        <option value="0">-- Sin ubicación --</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Usuario" class="form-label">Usuario</label>
+                    <input asp-for="Usuario" class="form-control" />
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Password" class="form-label">Password</label>
+                    <input asp-for="Password" class="form-control" type="password" />
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary"><i class="bi bi-floppy"></i> Guardar Cambios</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </div>
+</form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,9 +1,12 @@
 @model IEnumerable<GestionIT.Models.Entities.Usuario>
+@using GestionIT.Models.Enums
 
 @{
     ViewData["Title"] = "Usuarios";
-    var porSector = Model.GroupBy(u => u.Sector?.Nombre ?? "Sin sector").OrderBy(g => g.Key);
     var celulares = ViewBag.Celulares as List<GestionIT.Models.Entities.Celular> ?? new();
+    var enTransicion = Model.Where(u => u.Estado == EstadoUsuario.Transicion).OrderBy(u => u.NombreCompleto).ToList();
+    var activos = Model.Where(u => u.Estado == EstadoUsuario.Activo).OrderBy(u => u.Sector?.Nombre).ThenBy(u => u.NombreCompleto).ToList();
+    var baja = Model.Where(u => u.Estado == EstadoUsuario.Baja).OrderBy(u => u.NombreCompleto).ToList();
 }
 
 <div class="d-flex justify-content-between align-items-center mb-3">
@@ -13,14 +16,21 @@
     </a>
 </div>
 
-@if (!Model.Any())
+@* Usuarios en Transición *@
+@if (enTransicion.Any())
 {
-    <div class="text-center text-muted py-5">
-        <i class="bi bi-people" style="font-size: 2rem;"></i>
-        <p class="mt-2">No hay usuarios registrados.</p>
+    <div class="mb-4">
+        <h5 class="border-bottom pb-1 mb-2">
+            <span class="badge bg-warning text-dark me-2">En Transición</span>@enTransicion.Count
+        </h5>
+        @await Html.PartialAsync("_TablaUsuarios", (enTransicion as IEnumerable<GestionIT.Models.Entities.Usuario>, celulares))
     </div>
 }
 
+@* Usuarios Activos agrupados por sector *@
+@{
+    var porSector = activos.GroupBy(u => u.Sector?.Nombre ?? "Sin sector").OrderBy(g => g.Key);
+}
 @foreach (var grupo in porSector)
 {
     <div class="mb-4">
@@ -28,59 +38,31 @@
             <i class="bi bi-diagram-3 me-1"></i>@grupo.Key
             <span class="badge bg-secondary ms-2" style="font-size:0.7rem;">@grupo.Count()</span>
         </h5>
-        <div class="table-responsive">
-            <table class="table table-sm table-hover align-middle">
-                <thead class="table-dark">
-                    <tr>
-                        <th>Nombre</th>
-                        <th>Teléfono</th>
-                        <th>Equipos</th>
-                        <th>Alta</th>
-                        <th>Estado</th>
-                        <th class="text-center">Acciones</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach (var u in grupo)
-                    {
-                        var celular = celulares.FirstOrDefault(c => c.UsuarioId == u.Id);
-                        <tr class="@(u.Activo ? "" : "table-secondary text-muted")">
-                            <td>
-                                <a asp-action="Details" asp-route-id="@u.Id" class="fw-semibold text-decoration-none">
-                                    @u.NombreCompleto
-                                </a>
-                            </td>
-                            <td>@(celular?.Numero ?? "-")</td>
-                            <td>
-                                @if (u.Equipos.Any())
-                                {
-                                    <span class="badge bg-primary">@u.Equipos.Count</span>
-                                }
-                                else
-                                {
-                                    <span class="text-muted">-</span>
-                                }
-                            </td>
-                            <td>@u.FechaAlta.ToString("dd/MM/yyyy")</td>
-                            <td>
-                                @if (u.Activo)
-                                {
-                                    <span class="badge bg-success">Activo</span>
-                                }
-                                else
-                                {
-                                    <span class="badge bg-secondary">Baja @u.FechaBaja?.ToString("dd/MM/yyyy")</span>
-                                }
-                            </td>
-                            <td class="text-center">
-                                <a asp-action="Edit" asp-route-id="@u.Id" class="btn btn-sm btn-outline-warning" title="Editar">
-                                    <i class="bi bi-pencil"></i>
-                                </a>
-                            </td>
-                        </tr>
-                    }
-                </tbody>
-            </table>
+        @await Html.PartialAsync("_TablaUsuarios", (grupo.AsEnumerable(), celulares))
+    </div>
+}
+
+@* Usuarios de Baja (colapsado) *@
+@if (baja.Any())
+{
+    <div class="mb-4">
+        <h5 class="border-bottom pb-1 mb-2">
+            <button class="btn btn-link text-muted p-0 text-decoration-none"
+                    data-bs-toggle="collapse" data-bs-target="#usuariosBaja">
+                <span class="badge bg-secondary me-2">Baja</span>@baja.Count
+                <i class="bi bi-chevron-down ms-1" style="font-size:0.8rem;"></i>
+            </button>
+        </h5>
+        <div class="collapse" id="usuariosBaja">
+            @await Html.PartialAsync("_TablaUsuarios", (baja as IEnumerable<GestionIT.Models.Entities.Usuario>, celulares))
         </div>
+    </div>
+}
+
+@if (!Model.Any())
+{
+    <div class="text-center text-muted py-5">
+        <i class="bi bi-people" style="font-size: 2rem;"></i>
+        <p class="mt-2">No hay usuarios registrados.</p>
     </div>
 }

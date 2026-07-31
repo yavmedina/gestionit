@@ -1,3 +1,4 @@
+@using GestionIT.Models.Enums
 @model GestionIT.Models.Entities.Equipo
 
 @{
@@ -7,6 +8,9 @@
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h2>@Model.Nombre</h2>
     <div class="d-flex gap-2">
+        <a asp-action="Reasignar" asp-route-id="@Model.Id" class="btn btn-info">
+            <i class="bi bi-arrow-left-right"></i> Reasignar
+        </a>
         <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
             <i class="bi bi-pencil"></i> Editar
         </a>
@@ -113,7 +117,13 @@
     </div>
 </div>
 
-@if (Model.EquipoLicencias.Any())
+@* Licencias asignadas *@
+@{
+    var licIndividuales = ViewBag.LicenciasIndividuales as List<GestionIT.Models.Entities.Licencia> ?? new();
+    var licVolumen = Model.EquipoLicencias.Where(el => el.Activo).ToList();
+    var tieneLicencias = licIndividuales.Any() || licVolumen.Any();
+}
+@if (tieneLicencias)
 {
     <div class="card mt-2">
         <div class="card-header fw-bold">Licencias Asignadas</div>
@@ -124,17 +134,31 @@
                         <th>Software</th>
                         <th>Versión</th>
                         <th>Clave Serial</th>
-                        <th>Fecha Asignación</th>
+                        <th>Tipo</th>
+                        <th>Vencimiento</th>
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach (var el in Model.EquipoLicencias.Where(el => el.Activo))
+                    @foreach (var l in licIndividuales)
                     {
-                        <tr>
+                        var vence = l.FechaVencimiento.HasValue && l.FechaVencimiento.Value <= DateTime.Today.AddDays(30);
+                        <tr class="@(vence ? "table-danger" : l.FechaVencimiento.HasValue && l.FechaVencimiento.Value <= DateTime.Today.AddDays(60) ? "table-warning" : "")">
+                            <td>@l.TipoSoftware?.Nombre</td>
+                            <td>@(l.Version ?? "-")</td>
+                            <td><code>@l.ClaveSerial</code></td>
+                            <td><span class="badge bg-secondary">@(l.TipoLicencia.ToString() == "Perpetua" ? "Perpetua" : "Suscripción")</span></td>
+                            <td>@(l.FechaVencimiento?.ToString("dd/MM/yyyy") ?? "-")</td>
+                        </tr>
+                    }
+                    @foreach (var el in licVolumen)
+                    {
+                        var vence = el.Licencia?.FechaVencimiento.HasValue == true && el.Licencia.FechaVencimiento.Value <= DateTime.Today.AddDays(30);
+                        <tr class="@(vence ? "table-danger" : el.Licencia?.FechaVencimiento.HasValue == true && el.Licencia.FechaVencimiento.Value <= DateTime.Today.AddDays(60) ? "table-warning" : "")">
                             <td>@el.Licencia?.TipoSoftware?.Nombre</td>
-                            <td>@el.Licencia?.Version</td>
+                            <td>@(el.Licencia?.Version ?? "-")</td>
                             <td><code>@el.Licencia?.ClaveSerial</code></td>
-                            <td>@el.FechaAsignacion.ToString("dd/MM/yyyy")</td>
+                            <td><span class="badge bg-primary">Volumen</span></td>
+                            <td>@(el.Licencia?.FechaVencimiento?.ToString("dd/MM/yyyy") ?? "-")</td>
                         </tr>
                     }
                 </tbody>
@@ -143,7 +167,41 @@
     </div>
 }
 
-<div class="card mt-4">
+@* Historial de asignaciones *@
+@if (Model.HistorialAsignaciones != null && Model.HistorialAsignaciones.Any())
+{
+    <div class="card mt-3">
+        <div class="card-header fw-bold">
+            <i class="bi bi-arrow-left-right me-2"></i>Historial de Asignaciones
+        </div>
+        <div class="card-body p-0">
+            <table class="table table-sm table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Usuario Anterior</th>
+                        <th>Usuario Nuevo</th>
+                        <th>Comentario</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var h in Model.HistorialAsignaciones.OrderByDescending(h => h.Fecha))
+                    {
+                        <tr>
+                            <td class="text-muted">@h.Fecha.ToString("dd/MM/yyyy")</td>
+                            <td>@(h.UsuarioAnterior?.NombreCompleto ?? "-")</td>
+                            <td>@(h.UsuarioNuevo?.NombreCompleto ?? "-")</td>
+                            <td>@(h.Comentario ?? "-")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+
+@* Historial técnico *@
+<div class="card mt-3">
     <div class="card-header fw-bold d-flex justify-content-between align-items-center">
         <span><i class="bi bi-clock-history me-2"></i>Historial Técnico</span>
         <button class="btn btn-sm btn-primary" type="button"
@@ -190,9 +248,7 @@
                     @foreach (var h in Model.Historial.OrderByDescending(h => h.Fecha))
                     {
                         <tr>
-                            <td style="width:120px;" class="text-muted">
-                                @h.Fecha.ToString("dd/MM/yyyy")
-                            </td>
+                            <td style="width:120px;" class="text-muted">@h.Fecha.ToString("dd/MM/yyyy")</td>
                             <td>@h.Descripcion</td>
                             <td style="width:40px;" class="text-end">
                                 <form asp-action="EliminarHistorial" method="post" class="d-inline"
